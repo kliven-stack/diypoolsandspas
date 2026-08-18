@@ -11,11 +11,17 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "serve": "node scripts/serve.mjs",
     "crawl": "node scripts/crawl.mjs",
+    "css": "node scripts/fetch-css.mjs",
     "extract": "node scripts/extract.mjs",
+    "fonts": "node scripts/build-fonts.mjs",
     "media": "node scripts/fetch-media.mjs",
-    "shoot": "node scripts/shoot.mjs",
+    "video": "node scripts/encode-video.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "search": "node scripts/build-search-index.mjs",
     "compare": "node scripts/compare.mjs",
+    "functional": "node scripts/functional.mjs",
     "audit": "node scripts/audit.mjs"
   },
   "dependencies": {

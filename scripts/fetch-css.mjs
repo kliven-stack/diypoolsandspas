@@ -22,6 +22,9 @@ for (const f of files) {
 }
 console.log(`${map.size} stylesheet handles`);
 for (const [handle, url] of map) {
+  // The Google Fonts stylesheets are replaced by scripts/build-fonts.mjs with
+  // self-hosted woff2; re-downloading them would undo that.
+  if (handle.startsWith('elementor-gf-')) { console.log('skip (self-hosted)', handle); continue; }
   const out = path.join(CSSDIR, `${handle}.css`);
   if (existsSync(out) && !process.env.FORCE) { console.log('cache', handle); continue; }
   const res = await fetch(url, { headers: { 'user-agent': UA } });

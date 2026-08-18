@@ -18,7 +18,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Day archives and the search shell are navigational leftovers, not content.
-      filter: (page) => !/\/blog\/\d{4}\/|\/search\//.test(page),
+      filter: (page) => !/\/blog\/\d{4}\/|\/search\/|\/404/.test(page),
     }),
   ],
 

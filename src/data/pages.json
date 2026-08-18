@@ -1,5 +1,126 @@
 [
   {
+    "slug": "404",
+    "path": "/404/",
+    "title": "Page not found – DIY Pools & Spas",
+    "description": null,
+    "robots": "max-image-preview:large",
+    "bodyClass": "error404 wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master hello-elementor-default elementor-default elementor-kit-6",
+    "lang": "en-US",
+    "hasSkipLink": true,
+    "header": "header-162-77648640",
+    "footer": "footer-53-f40098bc",
+    "popups": [],
+    "content": "page-404",
+    "css": [
+      {
+        "type": "file",
+        "name": "inline-wp-img-auto-sizes-contain-inline-5cfeb46e"
+      },
+      {
+        "type": "file",
+        "name": "inline-wp-emoji-styles-inline-835407d0"
+      },
+      {
+        "type": "file",
+        "name": "wp-block-library"
+      },
+      {
+        "type": "file",
+        "name": "inline-global-styles-inline-6b6cca7f"
+      },
+      {
+        "type": "file",
+        "name": "hello-elementor-theme-style"
+      },
+      {
+        "type": "file",
+        "name": "hello-elementor-child-style"
+      },
+      {
+        "type": "file",
+        "name": "hello-elementor"
+      },
+      {
+        "type": "file",
+        "name": "hello-elementor-header-footer"
+      },
+      {
+        "type": "file",
+        "name": "elementor-frontend"
+      },
+      {
+        "type": "file",
+        "name": "elementor-post-6"
+      },
+      {
+        "type": "file",
+        "name": "widget-image"
+      },
+      {
+        "type": "file",
+        "name": "widget-nav-menu"
+      },
+      {
+        "type": "file",
+        "name": "e-sticky"
+      },
+      {
+        "type": "file",
+        "name": "widget-social-icons"
+      },
+      {
+        "type": "file",
+        "name": "e-apple-webkit"
+      },
+      {
+        "type": "file",
+        "name": "widget-heading"
+      },
+      {
+        "type": "file",
+        "name": "elementor-post-162"
+      },
+      {
+        "type": "file",
+        "name": "elementor-post-53"
+      },
+      {
+        "type": "file",
+        "name": "elementor-gf-roboto"
+      },
+      {
+        "type": "file",
+        "name": "elementor-gf-poppins"
+      },
+      {
+        "type": "file",
+        "name": "inline-anon-1dc81e03"
+      },
+      {
+        "type": "file",
+        "name": "inline-wp-custom-d8d42e2b"
+      }
+    ],
+    "favicons": [
+      {
+        "rel": "icon",
+        "href": "/wp-content/uploads/2025/10/cropped-icon-32x32.jpg",
+        "sizes": "32x32"
+      },
+      {
+        "rel": "icon",
+        "href": "/wp-content/uploads/2025/10/cropped-icon-192x192.jpg",
+        "sizes": "192x192"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "href": "/wp-content/uploads/2025/10/cropped-icon-180x180.jpg",
+        "sizes": null
+      }
+    ]
+  },
+  {
     "slug": "about-us",
     "path": "/about-us/",
     "title": "About Us – DIY Pools & Spas",

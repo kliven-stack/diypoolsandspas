@@ -90,6 +90,15 @@ const run = async () => {
     }
   }
 
+  // The theme's 404 template, so unknown URLs land on the site's own page rather
+  // than the host's default. Fetched from a URL WordPress is guaranteed to miss.
+  const notFound = await get(`${ORIGIN}/this-page-does-not-exist-clone-probe/`);
+  if (notFound.status === 404) {
+    await writeFile(path.join(OUT, 'html', '404.html'), notFound.body);
+    manifest.push({ url: `${ORIGIN}/404/`, status: 200, finalUrl: `${ORIGIN}/404/`, slug: '404', fromSitemap: false });
+    console.log('404 template captured');
+  }
+
   await writeFile(path.join(OUT, 'crawl-manifest.json'), JSON.stringify(manifest, null, 2));
   console.log(`\n${manifest.length} urls, ${manifest.filter((m) => m.status === 200).length} ok`);
 };

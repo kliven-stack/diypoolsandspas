@@ -775,5 +775,12 @@
     "finalUrl": "https://diypoolsandspas.com/blog/author/blendmode/page/5/",
     "slug": "blog__author__blendmode__page__5",
     "fromSitemap": false
+  },
+  {
+    "url": "https://diypoolsandspas.com/404/",
+    "status": 200,
+    "finalUrl": "https://diypoolsandspas.com/404/",
+    "slug": "404",
+    "fromSitemap": false
   }
 ]
