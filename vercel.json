@@ -1,0 +1,73 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/live-event",
+      "destination": "/diy-program/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "s"
+        }
+      ],
+      "destination": "/search/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/Cold-Showers-Boost-Dopamine",
+      "destination": "/blog/cold-showers-boost-dopamine/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/Difference-in-Cost-For-Pool-Size",
+      "destination": "/blog/difference-in-cost-for-pool-size/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cold-plunge-Air-Temperature-Too-Cold-To-Swim",
+      "destination": "/blog/cold-plunge-air-temperature-too-cold-to-swim/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cold-plunge-Cold-Shock-Proteins",
+      "destination": "/blog/cold-plunge-cold-shock-proteins/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cold-plunge-Ice-Bath-Calories-Burned",
+      "destination": "/blog/cold-plunge-ice-bath-calories-burned/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+.vercel/
+
+# dependencies
+node_modules/
+
+# environment
+.env
+.env.production
+
+# system
+.DS_Store
+*.log
+
+# crawl cache — regenerate with `npm run crawl`
+_extract/html/
+
+# original-site videos before re-encode (see scripts/encode-video.mjs)
+_extract/video-src/

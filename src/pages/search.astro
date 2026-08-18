@@ -1,0 +1,85 @@
+---
+/**
+ * Search results. WordPress answered /?s=… from the database; this page does the
+ * same lookup in the browser against /search-index.json, wearing the same Hello
+ * theme archive markup the category and date archives use.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fragment, pages, type PageRecord } from '../lib/pages';
+
+// Borrow the chrome and stylesheet cascade from a page that uses the same template.
+const template = pages.find((p) => p.path === '/blog/category/uncategorized/')!;
+
+const page: PageRecord = {
+  ...template,
+  slug: 'search',
+  path: '/search/',
+  title: 'Search Results – DIY Pools &amp; Spas',
+  robots: 'noindex, follow',
+  bodyClass: template.bodyClass.replace('archive category category-uncategorized category-1', 'search search-results'),
+  // The <slot> below replaces the fragment entirely; this only satisfies the type.
+  content: template.content,
+};
+---
+
+<BaseLayout page={page}>
+  <main id="content" class="site-main">
+    <div class="page-header">
+      <h1 class="entry-title">Search Results for: <span id="search-term"></span></h1>
+    </div>
+    <div class="page-content" id="search-results">
+      <p id="search-empty" hidden>No results found. Try a different search.</p>
+    </div>
+  </main>
+
+  <Fragment slot="head">
+    <link rel="preload" as="fetch" href="/search-index.json" crossorigin />
+  </Fragment>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const query = (params.get('s') || '').trim();
+  const termEl = document.getElementById('search-term')!;
+  const results = document.getElementById('search-results')!;
+  const empty = document.getElementById('search-empty') as HTMLElement;
+  termEl.textContent = query;
+
+  const escape = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  type Entry = { url: string; title: string; excerpt: string; image: string | null; body?: string };
+
+  async function run() {
+    if (!query) { empty.hidden = false; return; }
+    const index: Entry[] = await fetch('/search-index.json').then((r) => r.json());
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+
+    const scored = index
+      .map((entry) => {
+        const title = entry.title.toLowerCase();
+        const text = `${entry.excerpt} ${entry.body || ''}`.toLowerCase();
+        let score = 0;
+        for (const term of terms) {
+          if (title.includes(term)) score += 10;
+          if (text.includes(term)) score += 1;
+        }
+        return { entry, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (!scored.length) { empty.hidden = false; return; }
+
+    results.innerHTML = scored
+      .map(({ entry }) => `
+        <article class="post">
+          <h2 class="entry-title"><a href="${escape(entry.url)}">${escape(entry.title)}</a></h2>
+          ${entry.image ? `<a href="${escape(entry.url)}"><img src="${escape(entry.image)}" class="attachment-large size-large wp-post-image" alt="" decoding="async" loading="lazy"></a>` : ''}
+          <p>${escape(entry.excerpt)}</p>
+        </article>`)
+      .join('');
+  }
+
+  run();
+</script>

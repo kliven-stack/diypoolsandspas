@@ -1,0 +1,69 @@
+---
+/**
+ * Page shell for the cloned WordPress pages.
+ *
+ * The <head> reproduces the original's stylesheet cascade exactly: every handle the
+ * WordPress page linked, in the same order, served from public/wp/css/. Elementor's
+ * compiled per-post CSS is what makes the clone pixel-accurate, so it ships verbatim
+ * rather than being re-derived (playbook §2, §7.1).
+ */
+import type { PageRecord } from '../lib/pages';
+import { fragment } from '../lib/pages';
+import '../styles/global.css';
+
+interface Props {
+  page: PageRecord;
+  /** Extra markup appended inside <body>, after the footer. */
+}
+
+const { page } = Astro.props as Props;
+const canonical = new URL(page.path, Astro.site).href;
+
+// The two faces above the fold on every page: Elementor's body text and accent font.
+const PRELOAD_FONTS = [
+  '/wp/fonts/roboto-latin-400-normal.woff2',
+  '/wp/fonts/poppins-latin-500-normal.woff2',
+];
+---
+
+<!doctype html>
+<html lang={page.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title set:html={page.title} />
+    {page.description && <meta name="description" content={page.description} />}
+    {page.robots && <meta name="robots" content={page.robots} />}
+    <link rel="canonical" href={canonical} />
+
+    {PRELOAD_FONTS.map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
+
+    {page.css.map((css) => <link rel="stylesheet" href={`/wp/css/${css.name}.css`} />)}
+
+    {page.favicons.map((icon) => (
+      <link rel={icon.rel} href={icon.href} {...(icon.sizes ? { sizes: icon.sizes } : {})} />
+    ))}
+
+    <slot name="head" />
+  </head>
+
+  <body class={page.bodyClass}>
+    {page.hasSkipLink && (
+      <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+    )}
+
+    {page.header && <Fragment set:html={fragment(page.header)} />}
+
+    <slot>
+      <Fragment set:html={fragment(page.content)} />
+    </slot>
+
+    {page.footer && <Fragment set:html={fragment(page.footer)} />}
+
+    {page.popups.map((name) => <Fragment set:html={fragment(name)} />)}
+
+    <script src="../scripts/elementor.js"></script>
+  </body>
+</html>

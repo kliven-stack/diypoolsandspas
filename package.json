@@ -1,0 +1,41 @@
+{
+  "name": "diypoolsandspas",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "crawl": "node scripts/crawl.mjs",
+    "extract": "node scripts/extract.mjs",
+    "media": "node scripts/fetch-media.mjs",
+    "shoot": "node scripts/shoot.mjs",
+    "compare": "node scripts/compare.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource/cabin": "^5.3.0",
+    "@fontsource/lato": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.2",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.62.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}

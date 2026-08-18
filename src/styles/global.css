@@ -1,0 +1,30 @@
+/* Tailwind v4 — theme + utilities only. Preflight is deliberately NOT imported:
+   the cloned pages ship Elementor's own compiled CSS from public/wp/css/, and a
+   reset layered on top of it would change the original rendering. Tailwind is here
+   for the components we author ourselves (the contact form). */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  /* Elementor kit 6 global colours (public/wp/css/elementor-post-6.css) */
+  --color-brand-primary: #474747;
+  --color-brand-secondary: #545960;
+  --color-brand-text: #545960;
+  --color-brand-accent: #f92148;
+  --color-brand-cyan: #0fd0d2;
+  --color-brand-blue: #2980b9;
+  --color-brand-cloud: #ecf0f1;
+
+  /* Elementor kit typography globals */
+  --font-primary: 'Roboto', sans-serif;
+  --font-secondary: 'Roboto', sans-serif;
+  --font-text: 'Roboto', sans-serif;
+  --font-accent: 'Poppins', sans-serif;
+
+  /* Elementor breakpoints — base is mobile, md = tablet, lg = desktop */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1025px;
+
+  --container-elementor: 1140px;
+}
