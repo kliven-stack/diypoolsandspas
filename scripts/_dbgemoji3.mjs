@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 900, height: 900 } });
+const p = await ctx.newPage(); await p.bringToFront();
+const failures = [];
+p.on('requestfailed', (r) => { if (/s\.w\.org/.test(r.url())) failures.push(r.url() + ' :: ' + r.failure()?.errorText); });
+p.on('response', (r) => { if (/s\.w\.org/.test(r.url())) console.log('resp', r.status(), r.url()); });
+await p.goto('https://diypoolsandspas.com/how-it-works/', { waitUntil: 'load' });
+await p.waitForTimeout(6000);
+console.log('failures:', failures);
+console.log(await p.evaluate(() => [...document.querySelectorAll('img.emoji')].slice(0, 3).map(i => ({ nat: `${i.naturalWidth}x${i.naturalHeight}`, h: getComputedStyle(i).height }))));
+await b.close();

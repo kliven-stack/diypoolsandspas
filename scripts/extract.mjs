@@ -3,8 +3,10 @@
 // Fragments keep Elementor's rendered markup verbatim (minus WordPress JS); only URLs
 // are rewritten to be root-relative so the clone serves its own assets.
 import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
+import { scriptFileName } from './lib/script-name.mjs';
 import path from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -26,6 +28,35 @@ const extPath = (u) => '/wp/ext/' + new URL(u).host + new URL(u).pathname;
 
 await rm(FRAG, { recursive: true, force: true });
 await mkdir(FRAG, { recursive: true });
+
+const EMOJI_MAP_PATH = path.join(ROOT, '_extract/emoji-map.json');
+
+/**
+ * Emoji WordPress swaps for <img class="emoji"> at runtime, which changes the
+ * line-box height of any heading containing one. The mapping is read off the live
+ * pages by scripts/fetch-emoji.mjs; the SVGs are mirrored under public/wp/emoji/.
+ */
+const EMOJI = existsSync(EMOJI_MAP_PATH) ? JSON.parse(readFileSync(EMOJI_MAP_PATH, 'utf8')) : {};
+const EMOJI_KEYS = Object.keys(EMOJI).sort((a, b) => b.length - a.length);
+
+/** Applies WordPress's emoji replacement to every text node under an element. */
+function replaceEmoji($, $el) {
+  if (!EMOJI_KEYS.length) return;
+  const escapeAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  for (const node of $el.find('*').addBack().contents().toArray()) {
+    if (node.type !== 'text') continue;
+    const text = node.data;
+    if (!EMOJI_KEYS.some((k) => text.includes(k))) continue;
+    let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    for (const key of EMOJI_KEYS) {
+      if (!html.includes(key)) continue;
+      const file = EMOJI[key].split('/').pop();
+      const img = `<img draggable="false" role="img" class="emoji" alt="${escapeAttr(key)}" src="/wp/emoji/${file}">`;
+      html = html.split(key).join(img);
+    }
+    $(node).replaceWith(html);
+  }
+}
 
 const assets = new Set();
 
@@ -58,7 +89,16 @@ const rewriteSrcset = (v) => v.split(',').map((part) => {
 const URL_ATTRS = ['src', 'href', 'data-src', 'poster', 'content', 'data-thumb', 'data-thumbnail', 'action'];
 
 function cleanFragment($, $el) {
-  $el.find('script').remove();
+  // Scripts inside the ported markup belong to third-party embeds (the
+  // LeadConnector loader and its iframe resizer), not to WordPress — dropping them
+  // leaves the embed unsized. They are mirrored locally by scripts/fetch-js.mjs.
+  $el.find('script').each((i, el) => {
+    const $s = $(el);
+    const src = $s.attr('src');
+    if (!src || src.startsWith('data:')) { $s.remove(); return; }
+    $s.removeAttr('data-optimized').removeAttr('data-deferred');
+    $s.attr('src', `/wp/js/${scriptFileName(src)}`);
+  });
   $el.find('link[rel="stylesheet"]').remove();
   $el.find('[src], [href], [data-src], [poster], [data-thumb], [data-thumbnail], [srcset], [data-settings], [data-elementor-lightbox-slideshow], [action]').addBack().each((i, el) => {
     const $e = $(el);
@@ -99,10 +139,21 @@ function cleanFragment($, $el) {
   for (const [formId, variant] of Object.entries(LEAD_FORMS)) {
     $el.find(`iframe[src*="${formId}"]`).each((i, el) => {
       const $frame = $(el);
-      $frame.before(`<!--gm-form:${variant}:start-->`);
-      $frame.after(`<!--gm-form:${variant}:end-->`);
+      // Wrap the whole HTML widget, so swapping in our form also drops the embed's
+      // loader script rather than leaving it hunting for an iframe that is gone.
+      const $widget = $frame.closest('[data-widget_type="html.default"]');
+      const $target = $widget.length ? $widget : $frame;
+      if ($widget.length) {
+        $widget.prepend(`<!--gm-form:${variant}:start-->`);
+        $widget.append(`<!--gm-form:${variant}:end-->`);
+      } else {
+        $target.before(`<!--gm-form:${variant}:start-->`);
+        $target.after(`<!--gm-form:${variant}:end-->`);
+      }
     });
   }
+
+  replaceEmoji($, $el);
 
   // WordPress search posts to /?s=…; the static clone resolves it on a real page.
   $el.find('form.e-search-form').attr('action', '/search/');

@@ -10,6 +10,7 @@
  */
 import { chromium } from 'playwright';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const LIVE = 'https://diypoolsandspas.com';
@@ -67,6 +68,15 @@ for (const width of widths) {
   // Third-party form/booking widgets render differently run to run (and the widget
   // host rate-limits headless traffic), so their iframes are blocked on both sides.
   // Their boxes are sized by the page's own CSS, so the geometry stays comparable.
+  // Production loads its emoji images from s.w.org, which rate-limits repeated
+  // headless traffic; a failed one falls back to alt text and inflates the line box.
+  // Serve both sides the same mirrored SVG so the geometry is comparable.
+  await ctx.route('**s.w.org/images/core/emoji/**', async (r) => {
+    try {
+      const file = path.join(ROOT, 'public/wp/emoji', path.basename(new URL(r.request().url()).pathname));
+      await r.fulfill({ status: 200, contentType: 'image/svg+xml', body: await readFile(file) });
+    } catch { await r.continue(); }
+  });
   await ctx.route('**://links.diypoolsandspas.com/**', (r) => r.abort());
   await ctx.route('**://*.calendly.com/**', (r) => r.abort());
   await ctx.route('**://calendly.com/**', (r) => r.abort());
@@ -77,6 +87,10 @@ for (const width of widths) {
       await tab.bringToFront();
       try {
         await tab.goto(origin + page.path, { waitUntil: 'load', timeout: 90000 });
+        // Text wraps differently against fallback metrics. Production serves large
+        // unsubsetted TTFs, so it swaps in noticeably later than the clone's woff2 —
+        // measuring before both have settled invents differences that are not there.
+        await tab.evaluate(() => document.fonts.ready);
         await tab.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         await tab.waitForTimeout(1200);
         await tab.evaluate(() => window.scrollTo(0, 0));
