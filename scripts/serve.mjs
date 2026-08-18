@@ -56,7 +56,10 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes' });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'content-type': 'text/html' });
-    res.end('<!doctype html><title>404</title>Not found');
+    // Same as Vercel: unmatched paths get the site's own 404 page.
+    let body = '<!doctype html><title>404</title>Not found';
+    try { body = await readFile(path.join(ROOT, '404.html')); } catch { /* not built yet */ }
+    res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(body);
   }
 }).listen(PORT, () => console.log(`dist/ on http://localhost:${PORT}`));
