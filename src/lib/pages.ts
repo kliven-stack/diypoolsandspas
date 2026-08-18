@@ -3,9 +3,19 @@ import pagesData from '../data/pages.json';
 export interface CssRef { type: 'file'; name: string }
 export interface Favicon { rel: string; href: string; sizes: string | null }
 
+export interface PostMeta {
+  title: string;
+  /** ISO date (YYYY-MM-DD) read from the post-info day-archive link. */
+  date: string;
+  author: string;
+  excerpt: string;
+  image: string | null;
+}
+
 export interface PageRecord {
   slug: string;
   path: string;
+  post: PostMeta | null;
   title: string;
   description: string | null;
   robots: string | null;
@@ -44,3 +54,8 @@ export function fragment(name: string | null): string {
 }
 
 export const pageByPath = new Map(pages.map((p) => [p.path, p]));
+
+/** Blog posts, newest first — the order WordPress used for the feed and archives. */
+export const posts = pages
+  .filter((p): p is PageRecord & { post: PostMeta } => p.post !== null)
+  .sort((a, b) => b.post.date.localeCompare(a.post.date));

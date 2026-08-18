@@ -2,6 +2,7 @@
   {
     "slug": "404",
     "path": "/404/",
+    "post": null,
     "title": "Page not found – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -123,6 +124,7 @@
   {
     "slug": "about-us",
     "path": "/about-us/",
+    "post": null,
     "title": "About Us – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -244,6 +246,7 @@
   {
     "slug": "are-you-a-contractor",
     "path": "/are-you-a-contractor/",
+    "post": null,
     "title": "Are You A Contractor – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -369,6 +372,7 @@
   {
     "slug": "blog-resources",
     "path": "/blog-resources/",
+    "post": null,
     "title": "Blog & Resources – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -518,6 +522,7 @@
   {
     "slug": "blog-resources__page__2",
     "path": "/blog-resources/page/2/",
+    "post": null,
     "title": "Blog & Resources – Page 2 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -667,6 +672,7 @@
   {
     "slug": "blog-resources__page__3",
     "path": "/blog-resources/page/3/",
+    "post": null,
     "title": "Blog & Resources – Page 3 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -816,6 +822,7 @@
   {
     "slug": "blog-resources__page__4",
     "path": "/blog-resources/page/4/",
+    "post": null,
     "title": "Blog & Resources – Page 4 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -965,6 +972,7 @@
   {
     "slug": "blog__2023__07__28",
     "path": "/blog/2023/07/28/",
+    "post": null,
     "title": "July 28, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1086,6 +1094,7 @@
   {
     "slug": "blog__2023__08__02",
     "path": "/blog/2023/08/02/",
+    "post": null,
     "title": "August 2, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1207,6 +1216,7 @@
   {
     "slug": "blog__2023__08__23",
     "path": "/blog/2023/08/23/",
+    "post": null,
     "title": "August 23, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1328,6 +1338,7 @@
   {
     "slug": "blog__2023__09__01",
     "path": "/blog/2023/09/01/",
+    "post": null,
     "title": "September 1, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1449,6 +1460,7 @@
   {
     "slug": "blog__2023__09__13",
     "path": "/blog/2023/09/13/",
+    "post": null,
     "title": "September 13, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1570,6 +1582,7 @@
   {
     "slug": "blog__2023__09__29",
     "path": "/blog/2023/09/29/",
+    "post": null,
     "title": "September 29, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1691,6 +1704,7 @@
   {
     "slug": "blog__2023__10__18",
     "path": "/blog/2023/10/18/",
+    "post": null,
     "title": "October 18, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1812,6 +1826,7 @@
   {
     "slug": "blog__2023__11__28",
     "path": "/blog/2023/11/28/",
+    "post": null,
     "title": "November 28, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -1933,6 +1948,7 @@
   {
     "slug": "blog__2023__12__12",
     "path": "/blog/2023/12/12/",
+    "post": null,
     "title": "December 12, 2023 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2054,6 +2070,7 @@
   {
     "slug": "blog__2024__01__09",
     "path": "/blog/2024/01/09/",
+    "post": null,
     "title": "January 9, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2175,6 +2192,7 @@
   {
     "slug": "blog__2024__02__08",
     "path": "/blog/2024/02/08/",
+    "post": null,
     "title": "February 8, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2296,6 +2314,7 @@
   {
     "slug": "blog__2024__02__26",
     "path": "/blog/2024/02/26/",
+    "post": null,
     "title": "February 26, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2417,6 +2436,7 @@
   {
     "slug": "blog__2024__03__25",
     "path": "/blog/2024/03/25/",
+    "post": null,
     "title": "March 25, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2538,6 +2558,7 @@
   {
     "slug": "blog__2024__04__11",
     "path": "/blog/2024/04/11/",
+    "post": null,
     "title": "April 11, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2659,6 +2680,7 @@
   {
     "slug": "blog__2024__04__24",
     "path": "/blog/2024/04/24/",
+    "post": null,
     "title": "April 24, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2780,6 +2802,7 @@
   {
     "slug": "blog__2024__07__18",
     "path": "/blog/2024/07/18/",
+    "post": null,
     "title": "July 18, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -2901,6 +2924,7 @@
   {
     "slug": "blog__2024__08__14",
     "path": "/blog/2024/08/14/",
+    "post": null,
     "title": "August 14, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3022,6 +3046,7 @@
   {
     "slug": "blog__2024__09__04",
     "path": "/blog/2024/09/04/",
+    "post": null,
     "title": "September 4, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3143,6 +3168,7 @@
   {
     "slug": "blog__2024__10__24",
     "path": "/blog/2024/10/24/",
+    "post": null,
     "title": "October 24, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3264,6 +3290,7 @@
   {
     "slug": "blog__2024__10__28",
     "path": "/blog/2024/10/28/",
+    "post": null,
     "title": "October 28, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3385,6 +3412,7 @@
   {
     "slug": "blog__2024__11__18",
     "path": "/blog/2024/11/18/",
+    "post": null,
     "title": "November 18, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3506,6 +3534,7 @@
   {
     "slug": "blog__2024__12__09",
     "path": "/blog/2024/12/09/",
+    "post": null,
     "title": "December 9, 2024 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3627,6 +3656,7 @@
   {
     "slug": "blog__2026__01__31",
     "path": "/blog/2026/01/31/",
+    "post": null,
     "title": "January 31, 2026 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3748,6 +3778,13 @@
   {
     "slug": "blog__75-hard-cold-shower",
     "path": "/blog/75-hard-cold-shower/",
+    "post": {
+      "title": "75 Hard Cold Shower",
+      "date": "2024-10-28",
+      "author": "blendmode",
+      "excerpt": "If you’re ready to take charge of your own health, the 75 Hard Challenge is a difficult, but rewarding program that results in incredible health benefits, but physical and mental. What Is the 75 Hard Challenge? The 75 Hard is a mental fitness challenge put…",
+      "image": "/wp-content/uploads/2025/10/f418d1-3c6-aab8-e812-ba7052c2a17d_Person_holding_Card_Challenge.jpg"
+    },
     "title": "75 Hard Cold Shower – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -3885,6 +3922,7 @@
   {
     "slug": "blog__author__blendmode",
     "path": "/blog/author/blendmode/",
+    "post": null,
     "title": "blendmode – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4006,6 +4044,7 @@
   {
     "slug": "blog__author__blendmode__page__2",
     "path": "/blog/author/blendmode/page/2/",
+    "post": null,
     "title": "blendmode – Page 2 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4127,6 +4166,7 @@
   {
     "slug": "blog__author__blendmode__page__3",
     "path": "/blog/author/blendmode/page/3/",
+    "post": null,
     "title": "blendmode – Page 3 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4248,6 +4288,7 @@
   {
     "slug": "blog__author__blendmode__page__4",
     "path": "/blog/author/blendmode/page/4/",
+    "post": null,
     "title": "blendmode – Page 4 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4369,6 +4410,7 @@
   {
     "slug": "blog__author__blendmode__page__5",
     "path": "/blog/author/blendmode/page/5/",
+    "post": null,
     "title": "blendmode – Page 5 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4490,6 +4532,13 @@
   {
     "slug": "blog__best-pool-surfacing-materials",
     "path": "/blog/best-pool-surfacing-materials/",
+    "post": {
+      "title": "Best Pool Surfacing Materials",
+      "date": "2023-11-28",
+      "author": "blendmode",
+      "excerpt": "Today’s pool owners have many safe, reliable, and stunning swimming pool finish options open to them. From some of the more straightforward pool surfaces, such as standard plaster, all the way to a rainbow of glass beads, the options can be very exciting and…",
+      "image": "/wp-content/uploads/2025/10/42c233a-0e7a-56da-48e-0d8b35066af0_AdobeStock_89785043.jpeg"
+    },
     "title": "Best Pool Surfacing Materials – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4627,6 +4676,13 @@
   {
     "slug": "blog__build-your-own-pool",
     "path": "/blog/build-your-own-pool/",
+    "post": {
+      "title": "Build Your Own Pool",
+      "date": "2023-08-02",
+      "author": "blendmode",
+      "excerpt": "You’ve been kicking around the idea of building your own pool. Here at DIY Pools and Spas we’re going to argue that a pool project can be the perfect thing to tackle this summer. You invest a few weeks in getting your pool built and then it brings joy to your…",
+      "image": "/wp-content/uploads/2025/10/image-80.jpeg"
+    },
     "title": "Build Your Own Pool – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4764,6 +4820,13 @@
   {
     "slug": "blog__building-a-diy-inground-swimming-pool",
     "path": "/blog/building-a-diy-inground-swimming-pool/",
+    "post": {
+      "title": "Building A DIY Inground Swimming Pool",
+      "date": "2023-10-18",
+      "author": "blendmode",
+      "excerpt": "At DIY Pools and Spas, we’re a nationwide business run and motivated by family. During our 40+ years in the traditional pool business, we have seen first-hand how inground pools can bring a family closer together. Some people are still wary of DIY inground…",
+      "image": "/wp-content/uploads/2025/10/afdd526-880-b3b-442d-4aaae01b421_AdobeStock_248516325.jpeg"
+    },
     "title": "Building A DIY Inground Swimming Pool – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -4901,6 +4964,7 @@
   {
     "slug": "blog__category__uncategorized",
     "path": "/blog/category/uncategorized/",
+    "post": null,
     "title": "Uncategorized – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5022,6 +5086,7 @@
   {
     "slug": "blog__category__uncategorized__page__2",
     "path": "/blog/category/uncategorized/page/2/",
+    "post": null,
     "title": "Uncategorized – Page 2 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5143,6 +5208,7 @@
   {
     "slug": "blog__category__uncategorized__page__3",
     "path": "/blog/category/uncategorized/page/3/",
+    "post": null,
     "title": "Uncategorized – Page 3 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5264,6 +5330,7 @@
   {
     "slug": "blog__category__uncategorized__page__4",
     "path": "/blog/category/uncategorized/page/4/",
+    "post": null,
     "title": "Uncategorized – Page 4 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5385,6 +5452,7 @@
   {
     "slug": "blog__category__uncategorized__page__5",
     "path": "/blog/category/uncategorized/page/5/",
+    "post": null,
     "title": "Uncategorized – Page 5 – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5506,6 +5574,13 @@
   {
     "slug": "blog__cheap-pool-options-for-homeowners",
     "path": "/blog/cheap-pool-options-for-homeowners/",
+    "post": {
+      "title": "Are There Cheap Pool Options For Home Owners?",
+      "date": "2023-10-18",
+      "author": "blendmode",
+      "excerpt": "You are shopping for a cheap pool for your kids, and you’ve already looked at stock tanks, inflatable pools and natural pools. As in-ground pools are becoming more and more affordable, their popularity is on the rise as well. We’re moving towards the day when…",
+      "image": "/wp-content/uploads/2023/10/a1f13-6cf4-c35b-d88-76d7d503d18e_Untitled_design_44_.webp"
+    },
     "title": "Are There Cheap Pool Options For Home Owners? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5643,6 +5718,13 @@
   {
     "slug": "blog__cold-plunge-air-temperature-too-cold-to-swim",
     "path": "/blog/cold-plunge-air-temperature-too-cold-to-swim/",
+    "post": {
+      "title": "What Air Temperature Is Too Cold To Swim",
+      "date": "2024-10-24",
+      "author": "blendmode",
+      "excerpt": "We always think of water temperature before we go swimming, but what about the air temp? Does it matter? Is there a “too cold?” There definitely are temperatures that are too cold for swimming. The temperature of the air directly affects how your body feels…",
+      "image": "/wp-content/uploads/2025/10/f234061-5b20-7a78-ff72-f2c8720d50_Swimming_In_Pool_In_Cold_Climate.jpg"
+    },
     "title": "What Air Temperature Is Too Cold To Swim – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5780,6 +5862,13 @@
   {
     "slug": "blog__cold-plunge-brown-fat",
     "path": "/blog/cold-plunge-brown-fat/",
+    "post": {
+      "title": "How Does Cold Plunge Improve Brown Fat",
+      "date": "2024-09-04",
+      "author": "blendmode",
+      "excerpt": "You have probably heard about the ice bucket challenge, and we’ve all seen someone get dunked in icy water for charity purposes, but the interest in cold plunging for health reasons has been increasing dramatically over the last couple of years. As scientists…",
+      "image": "/wp-content/uploads/2025/10/f038a-86c3-7ed7-a45c-b380680d5e3_cold_resistance_shirtless_snow.jpg"
+    },
     "title": "How Does Cold Plunge Improve Brown Fat – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -5917,6 +6006,13 @@
   {
     "slug": "blog__cold-plunge-cold-shock-proteins",
     "path": "/blog/cold-plunge-cold-shock-proteins/",
+    "post": {
+      "title": "Cold Shock Proteins",
+      "date": "2024-10-24",
+      "author": "blendmode",
+      "excerpt": "At this point in our culture, when everyone is cold plunging, and everyone is talking about the benefits of cold water exposure, it’s a well-established fact that the cold can be incredibly beneficial to our bodies. It can help reduce inflammation, improve…",
+      "image": "/wp-content/uploads/2025/10/f3cd86-d73-5858-b7ee-525bcf5e27e_Clear_Molecules.jpg"
+    },
     "title": "Cold Shock Proteins – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6054,6 +6150,13 @@
   {
     "slug": "blog__cold-plunge-epsom-salt-ice-bath",
     "path": "/blog/cold-plunge-epsom-salt-ice-bath/",
+    "post": {
+      "title": "Epsom Salt In An Ice Bath",
+      "date": "2024-10-24",
+      "author": "blendmode",
+      "excerpt": "It’s more than likely that you have heard of an Epsom salt bath, but have you heard of an Epsom salt ice bath? If you haven’t, you’re about to. Epsom salts have a lot of benefits that we already utilize in a standard setting, so it makes sense to explore…",
+      "image": "/wp-content/uploads/2024/10/10ec483-0e0d-a560-0f3a-04d5d54a2_e3adf949-d6ae-483d-9647-da53056b77a5.jpg"
+    },
     "title": "Epsom Salt In An Ice Bath – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6191,6 +6294,13 @@
   {
     "slug": "blog__cold-plunge-how-often-to-cold-plunge",
     "path": "/blog/cold-plunge-how-often-to-cold-plunge/",
+    "post": {
+      "title": "How Often Should You Cold Plunge?",
+      "date": "2024-09-04",
+      "author": "blendmode",
+      "excerpt": "The trend of cold plunging is sweeping the nation as more health benefits are discovered every day! Cold water therapy isn’t new to professional athletes, but we’re experiencing a new era where safe, controlled ice baths can be done from the comfort of your…",
+      "image": "/wp-content/uploads/2025/10/8120fb-7a4f-5d0f-71d2-e0e5784d361_Abs_in_ice_water.jpg"
+    },
     "title": "How Often Should You Cold Plunge? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6328,6 +6438,13 @@
   {
     "slug": "blog__cold-plunge-ice-bath-calories-burned",
     "path": "/blog/cold-plunge-ice-bath-calories-burned/",
+    "post": {
+      "title": "Ice Bath Calories Burned",
+      "date": "2024-10-24",
+      "author": "blendmode",
+      "excerpt": "In today’s day and age, we are no strangers to ice baths and other forms of cold exposure. We know that athletes often use cold water therapy to recover from a game and/or prepare for the next one. Health specialists commonly prescribe some form of…",
+      "image": "/wp-content/uploads/2025/10/5461a0-c8c-ace1-a86e-47d3c4debcca_Frozen_Ice_Bath.jpg"
+    },
     "title": "Ice Bath Calories Burned – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6465,6 +6582,13 @@
   {
     "slug": "blog__cold-plunge-joe-rogan-cold-plunge-tips",
     "path": "/blog/cold-plunge-joe-rogan-cold-plunge-tips/",
+    "post": {
+      "title": "For Followers of Joe Rogan: Cold Plunge Hacks For Your Home",
+      "date": "2024-09-04",
+      "author": "blendmode",
+      "excerpt": "It may not seem like the best idea to dunk in freezing cold water, but that’s exactly what we’re recommending. There are, of course, some guidelines that should be followed, but cold water immersion/cold plunging/ice bathing is taking the world by storm…",
+      "image": "/wp-content/uploads/2025/10/dee3d77-30ac-38e1-f873-30bbb875cfc3_Joe_Rogan_Podcasts.jpg"
+    },
     "title": "For Followers of Joe Rogan: Cold Plunge Hacks For Your Home – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6602,6 +6726,13 @@
   {
     "slug": "blog__cold-showers-boost-dopamine",
     "path": "/blog/cold-showers-boost-dopamine/",
+    "post": {
+      "title": "Do Cold Showers Increase Dopamine?",
+      "date": "2024-10-28",
+      "author": "blendmode",
+      "excerpt": "People across various cultures have practiced cryotherapy (which is a fancy term for cold water therapy) for thousands of years. It might have looked different, but the idea has remained the same. Today, we use cold water therapy in many different fields. We…",
+      "image": "/wp-content/uploads/2024/10/d218737-5f0-477a-251-e05acc24dc2_Cold_Water_From_Shower_Head.jpg"
+    },
     "title": "Do Cold Showers Increase Dopamine? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6739,6 +6870,13 @@
   {
     "slug": "blog__coldplunge-affordable-cold-plunge",
     "path": "/blog/coldplunge-affordable-cold-plunge/",
+    "post": {
+      "title": "Affordable Cold Plunge Ideas",
+      "date": "2024-07-18",
+      "author": "blendmode",
+      "excerpt": "Cold plunging is a type of cryotherapy that involves immersing your body in frigid water. As soon as your body is exposed to extremely cold temperatures, your internal temperature drops, your body heat begins dissipating, and your blood flow begins to change.…",
+      "image": "/wp-content/uploads/2025/10/68fe426-b41-4708-e3ec-125dca45e2_cold_plunge_barrel.jpg"
+    },
     "title": "Affordable Cold Plunge Ideas – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -6876,6 +7014,13 @@
   {
     "slug": "blog__coldplunge-best-time-cold-plunge",
     "path": "/blog/coldplunge-best-time-cold-plunge/",
+    "post": {
+      "title": "Is There a Best Time to Cold Plunge?",
+      "date": "2024-04-24",
+      "author": "blendmode",
+      "excerpt": "Cold plunging is no longer health and fitness’s best-kept secret. The world is now tuned into the idea of cold water therapy and the health benefits of taking a cold plunge. That being said, there’s a lot of information out there. It can be hard to know when,…",
+      "image": "/wp-content/uploads/2025/10/5caa7f-aa7e-450d-6d3e-ad2686003efd_ice_bath_cold_plunge.jpg"
+    },
     "title": "Is There a Best Time to Cold Plunge? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7013,6 +7158,13 @@
   {
     "slug": "blog__coldplunge-cold-plunge-temp",
     "path": "/blog/coldplunge-cold-plunge-temp/",
+    "post": {
+      "title": "How Cold Should a Cold Plunge Be?",
+      "date": "2024-04-24",
+      "author": "blendmode",
+      "excerpt": "The popularity of cold plunging has grown exponentially since 2023. The health benefits and the challenges are drawing people in at an extreme rate. There is, however, a little bit of confusion surrounding how cold a cold plunge should be. You see videos of…",
+      "image": "/wp-content/uploads/2025/10/761834-55a8-c8bd-234-8d747d38d5_cold_plunge.jpg"
+    },
     "title": "How Cold Should a Cold Plunge Be? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7150,6 +7302,13 @@
   {
     "slug": "blog__coldplunge-do-cold-showers-help-headaches",
     "path": "/blog/coldplunge-do-cold-showers-help-headaches/",
+    "post": {
+      "title": "Do Cold Showers Help Headaches",
+      "date": "2024-08-14",
+      "author": "blendmode",
+      "excerpt": "Dealing with headaches, even the occasional one, can be a difficult and taxing process. These headaches can come quickly and without warning. They can last for long or short periods of time, and they can cause little or debilitating amounts of pain. Whatever…",
+      "image": "/wp-content/uploads/2025/10/1f7d225-b02f-d817-a6cb-1024380eea08_shower_head_with_cold_water.jpg"
+    },
     "title": "Do Cold Showers Help Headaches – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7287,6 +7446,13 @@
   {
     "slug": "blog__coldplunge-do-ice-baths-burn-fat",
     "path": "/blog/coldplunge-do-ice-baths-burn-fat/",
+    "post": {
+      "title": "Do Ice Baths Burn Fat",
+      "date": "2024-08-14",
+      "author": "blendmode",
+      "excerpt": "Ice baths have exploded in popularity over the last five years. They went from being an athlete-only practice to something that everyone wanted to be a part of. This is largely due to the many health benefits, including weight loss. What is Cold Water…",
+      "image": "/wp-content/uploads/2025/10/637f18-8e8a-ea2-11ff-6aaa602f6b_man_sitting_in_frozen_river.jpg"
+    },
     "title": "Do Ice Baths Burn Fat – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7424,6 +7590,13 @@
   {
     "slug": "blog__coldplunge-how-long-to-cold-plunge",
     "path": "/blog/coldplunge-how-long-to-cold-plunge/",
+    "post": {
+      "title": "How Long to Cold Plunge",
+      "date": "2024-08-14",
+      "author": "blendmode",
+      "excerpt": "The benefits of cold plunging (also called “cold water immersion”) are numerous, but unlocking them requires some precision. There is a lot of buzzing noise around the topic of cold plunging, and how long one should cold plunge to achieve the most benefits…",
+      "image": "/wp-content/uploads/2025/10/77c330-612d-f23d-4c20-726d4fe08383_icy_plunge_at_spa.jpg"
+    },
     "title": "How Long to Cold Plunge – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7561,6 +7734,13 @@
   {
     "slug": "blog__coldplunge-keep-cold-plunge-clean",
     "path": "/blog/coldplunge-keep-cold-plunge-clean/",
+    "post": {
+      "title": "How To Keep Cold Plunge Water Clean",
+      "date": "2024-04-24",
+      "author": "blendmode",
+      "excerpt": "To get the most out of your cold water therapy, clean ice bath water is very important. Not only does clean water protect your health by preventing harmful bacteria and germs, it will make your entire experience more enjoyable. Additionally, if you keep your…",
+      "image": "/wp-content/uploads/2025/10/d87d32-8775-62b5-50b-bfcf2ab5665_cold_plunge_at_home.jpg"
+    },
     "title": "How To Keep Cold Plunge Water Clean – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7698,6 +7878,13 @@
   {
     "slug": "blog__coldplunge-make-a-diy-cold-plunge",
     "path": "/blog/coldplunge-make-a-diy-cold-plunge/",
+    "post": {
+      "title": "Can You Make a DIY Cold Plunge?",
+      "date": "2024-04-24",
+      "author": "blendmode",
+      "excerpt": "In late 2023, a trend began among Americans. Taking a quick plunge in icy water skyrocketed in popularity, and it has carried over into 2024. Cold plunging (which is also known as an ice bath or cold water immersion) is deliberate cold exposure in water.…",
+      "image": "/wp-content/uploads/2025/10/e8b30a-e315-4d75-3762-a10c684eaa_Build_A_Cold_Plunge.jpg"
+    },
     "title": "Can You Make a DIY Cold Plunge? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7835,6 +8022,13 @@
   {
     "slug": "blog__coldplunge-sauna-vs-cold-plunge",
     "path": "/blog/coldplunge-sauna-vs-cold-plunge/",
+    "post": {
+      "title": "Sauna vs Cold Plunge: Which Is Better?",
+      "date": "2024-07-18",
+      "author": "blendmode",
+      "excerpt": "Both the sauna and cold plunge routes are currently considered two of the most popular wellness and recovery tools in the industry. Typically, people have a preference for whether they prefer the frigid extremes of cold plunges or sweating their face off in a…",
+      "image": "/wp-content/uploads/2025/10/53c7035-757c-2fb-42f0-6daff7807c6_sauna_vs_cold_plunge.jpg"
+    },
     "title": "Sauna vs Cold Plunge: Which Is Better? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -7972,6 +8166,13 @@
   {
     "slug": "blog__coldplunge-should-you-cold-plunge-while-sick",
     "path": "/blog/coldplunge-should-you-cold-plunge-while-sick/",
+    "post": {
+      "title": "Should You Cold Plunge While Sick?",
+      "date": "2024-04-24",
+      "author": "blendmode",
+      "excerpt": "One of the main reasons that cold plunging has swept the nation is due to the massive health benefits with a strong focus on boosting the immune system. Everyone is excited about the results that we’ve seen in blood pressure regulation, mental health,…",
+      "image": "/wp-content/uploads/2025/10/2354a6c-8c6a-c035-c115-26ddb0a1ee1_cold_plunge_in_frozen_lake.jpg"
+    },
     "title": "Should You Cold Plunge While Sick? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8109,6 +8310,13 @@
   {
     "slug": "blog__comprehensive-breakdown-annual-cost",
     "path": "/blog/comprehensive-breakdown-annual-cost/",
+    "post": {
+      "title": "How Much Does It Cost Annually to Own a Pool: A Comprehensive Breakdown",
+      "date": "2026-01-31",
+      "author": "blendmode",
+      "excerpt": "If you’re thinking about building a new pool, you’re probably wondering what the cost of owning and maintaining a swimming pool is. You’re in the right place to find out. Choosing to build an in-ground pool is a significant decision. Pool ownership should be…",
+      "image": "/wp-content/uploads/2026/01/Harris-Robert_003.jpg"
+    },
     "title": "How Much Does It Cost Annually to Own a Pool: A Comprehensive Breakdown – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8246,6 +8454,13 @@
   {
     "slug": "blog__difference-in-cost-for-pool-size",
     "path": "/blog/difference-in-cost-for-pool-size/",
+    "post": {
+      "title": "What’s The Difference in Cost For Pool Size",
+      "date": "2024-10-28",
+      "author": "blendmode",
+      "excerpt": "There’s no better way to transform your summer than getting an inground pool. The late-night swims, the parties, the sunshine… it’s all well worth the trouble and expense. But, you may be wondering what exactly the trouble and expense (emphasis on “expense”)…",
+      "image": "/wp-content/uploads/2025/10/1b6017-0140-da1c-e7e-3f72f6e62c76_Swimming_Pool_In_Evening.jpg"
+    },
     "title": "What’s The Difference in Cost For Pool Size – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8383,6 +8598,13 @@
   {
     "slug": "blog__diy-backyard-pool-ideas",
     "path": "/blog/diy-backyard-pool-ideas/",
+    "post": {
+      "title": "DIY Backyard Pool Ideas (How To Save $20,000)",
+      "date": "2023-08-23",
+      "author": "blendmode",
+      "excerpt": "Having a backyard swimming pool offers a range of benefits that enhance personal relationships, summertime fun, and property value. It is the perfect environment for any kind of recreation, providing a private space for family gatherings, pool parties, and…",
+      "image": "/wp-content/uploads/2025/10/117071a-6fa4-4747-7ba6-8c0e450e7_e573cab8-7b94-410b-9f75-fcfb2e17f1e4.jpeg"
+    },
     "title": "DIY Backyard Pool Ideas (How To Save $20,000) – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8520,6 +8742,13 @@
   {
     "slug": "blog__how-much-does-an-inground-pool-cost",
     "path": "/blog/how-much-does-an-inground-pool-cost/",
+    "post": {
+      "title": "How Much Does An Inground Pool Cost?",
+      "date": "2024-02-26",
+      "author": "blendmode",
+      "excerpt": "For many people, an inground swimming pool is a far off dream. The cost of inground pools is staggering and unachievable in their minds. What if we told you there was a way to have the customized inground pool of your dream? We believe that every family…",
+      "image": "/wp-content/uploads/2025/10/d3a5aec-8d32-b3a6-858b-ea3de14815e_save.webp"
+    },
     "title": "How Much Does An Inground Pool Cost? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8657,6 +8886,13 @@
   {
     "slug": "blog__how-much-salt-for-pool",
     "path": "/blog/how-much-salt-for-pool/",
+    "post": {
+      "title": "How Much Salt to Add to Pool",
+      "date": "2024-11-18",
+      "author": "blendmode",
+      "excerpt": "Maintaining the optimal salt level will not only make your experience in the water the most positive, but it will also help your pool last as long as possible. The better care you take of your pool surfaces and equipment, the longer it will last. Having an…",
+      "image": "/wp-content/uploads/2025/10/a58e03f-df5e-aedf-4fc-a3d6711c5743_bag_of_salt_into_pool.jpg"
+    },
     "title": "How Much Salt to Add to Pool – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8794,6 +9030,13 @@
   {
     "slug": "blog__how-to-finance-a-pool",
     "path": "/blog/how-to-finance-a-pool/",
+    "post": {
+      "title": "How To Finance A Pool",
+      "date": "2024-02-08",
+      "author": "blendmode",
+      "excerpt": "When Summer hits, and the Sun is blazing, almost nothing sounds better than a dip in the pool. Swimming pools are the dream of many families, but it can be tricky to figure out how to make that dream a reality in today’s crazy maze of over-priced pool…",
+      "image": "/wp-content/uploads/2025/10/5e4babd-255-14b5-d53d-a24b58d5c736_pool_at_night_time.jpeg"
+    },
     "title": "How To Finance A Pool – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -8935,6 +9178,13 @@
   {
     "slug": "blog__howmuchisapool",
     "path": "/blog/howmuchisapool/",
+    "post": {
+      "title": "How Much Does A Swimming Pool Cost?",
+      "date": "2023-09-13",
+      "author": "blendmode",
+      "excerpt": "As pool industry experts, the question we are asked most often is “How much does a swimming pool cost?” Now, of course, your local area will differ in construction costs slightly. However, in most pool-saturated areas like Texas, California, Arizona, Florida,…",
+      "image": "/wp-content/uploads/2025/10/mTkwkiHrQgukBH0kvGcf_howmuch.webp"
+    },
     "title": "How Much Does A Swimming Pool Cost? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9072,6 +9322,13 @@
   {
     "slug": "blog__ice-bath-soreness",
     "path": "/blog/ice-bath-soreness/",
+    "post": {
+      "title": "Does Ice Bath Help With Soreness",
+      "date": "2024-12-09",
+      "author": "blendmode",
+      "excerpt": "You might have seen documentaries or behind-the-scenes footage of your favorite athletes or actors and their routines. It’s more than likely that you’ve seen one (or many) of these athletes lower themselves into a cold plunge tub and relate their experiences.…",
+      "image": "/wp-content/uploads/2025/10/2cb32-b2ed-bf2b-bb7b-35d2322aea1b_Pain_in_the_neck._Man_with_backache.jpg"
+    },
     "title": "Does Ice Bath Help With Soreness – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9209,6 +9466,13 @@
   {
     "slug": "blog__infinity-pool",
     "path": "/blog/infinity-pool/",
+    "post": {
+      "title": "What is an Infinity Pool?",
+      "date": "2024-04-11",
+      "author": "blendmode",
+      "excerpt": "Infinity pools are known by many names: overflow pool, vanishing edge pool, zero edge pool, spillover pool, and infinity edge pool are just a few of the options you could go with. These pools, whatever you choose to call them, are swimming pools where the…",
+      "image": "/wp-content/uploads/2025/10/cad347e-f76-53e2-beac-2dcfbfd10b7d_AdobeStock_343365916.jpeg"
+    },
     "title": "What is an Infinity Pool? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9346,6 +9610,13 @@
   {
     "slug": "blog__is-your-pool-contractor-legitimate",
     "path": "/blog/is-your-pool-contractor-legitimate/",
+    "post": {
+      "title": "How Do I Know if a Swimming Pool Contractor Is Legitimate?",
+      "date": "2024-09-04",
+      "author": "blendmode",
+      "excerpt": "It’s a pleasant pastime to envision your backyard as a private retreat that drips with luxury. The crystal-clear pool water will move just enough in the wind to create a pleasant lapping sound that will call you into its embrace. The sun will warm and dry you…",
+      "image": "/wp-content/uploads/2025/10/ac6bc73-18d3-f10-041d-7bb865f614d_Depositphotos_222361606_S.jpg"
+    },
     "title": "How Do I Know if a Swimming Pool Contractor Is Legitimate? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9483,6 +9754,13 @@
   {
     "slug": "blog__permit-ready-pool-plans",
     "path": "/blog/permit-ready-pool-plans/",
+    "post": {
+      "title": "DIY Pools Has Permit Ready Pool Plans",
+      "date": "2023-09-01",
+      "author": "blendmode",
+      "excerpt": "Why are DIY pools taking over the market? Is it because they’re fitted to your individual needs? Is it because DIY Pools and Spas can save you a minimum of $10k on your design and installation? Because they last a lifetime? Bring your family together? Improve…",
+      "image": "/wp-content/uploads/2025/10/08840e-8cb0-b356-1f87-2f76cc463_Family_Building_Your_Own_Pool.jpeg"
+    },
     "title": "DIY Pools Has Permit Ready Pool Plans – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9620,6 +9898,13 @@
   {
     "slug": "blog__pool-house-essential-insights-revealed",
     "path": "/blog/pool-house-essential-insights-revealed/",
+    "post": {
+      "title": "How Much Value Does a Pool Add to a House – Essential Insights Revealed",
+      "date": "2026-01-31",
+      "author": "blendmode",
+      "excerpt": "The question most homeowners who are considering building an in-ground pool ask at some point is, “Does a pool increase my home’s value?” This is, of course, beyond the value and joy of pool parties and daily exercise. The truth is that a well-maintained pool…",
+      "image": "/wp-content/uploads/2026/01/20220706_113852-scaled.jpg"
+    },
     "title": "How Much Value Does a Pool Add to a House – Essential Insights Revealed – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9757,6 +10042,13 @@
   {
     "slug": "blog__saltwater-vs-chlorine",
     "path": "/blog/saltwater-vs-chlorine/",
+    "post": {
+      "title": "Pros and Cons: Saltwater VS Chlorine Swimming Pools",
+      "date": "2023-12-12",
+      "author": "blendmode",
+      "excerpt": "Saltwater pools are beating out traditional chlorine pools in popularity for a number of reasons – mainly being that the lack of chlorine makes saltwater pools gentler on the skin and eyes – but that doesn’t mean that a traditional chlorine pool doesn’t have…",
+      "image": "/wp-content/uploads/2025/10/4b472a-3a64-3802-0bf-22d8db66f5fd_saltwater_pool_for_family.jpeg"
+    },
     "title": "Pros and Cons: Saltwater VS Chlorine Swimming Pools – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -9894,6 +10186,13 @@
   {
     "slug": "blog__standard-pool-engineering-services",
     "path": "/blog/standard-pool-engineering-services/",
+    "post": {
+      "title": "Standard Pool Engineering Services",
+      "date": "2023-09-29",
+      "author": "blendmode",
+      "excerpt": "Standard structural engineering is all the basic building details meant to outline the foundation of the pool and how to form it. These plans are what determine if your pool construction will have good structural integrity or integrity that lacks longevity.…",
+      "image": "/wp-content/uploads/2025/10/1c70dd5-ae81-5e7-b085-f2aaeaae8a_pool_engineering_design_plans.jpg"
+    },
     "title": "Standard Pool Engineering Services – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10031,6 +10330,13 @@
   {
     "slug": "blog__swim-up-bar-cost",
     "path": "/blog/swim-up-bar-cost/",
+    "post": {
+      "title": "How Much Does It Cost to Add a Swim-Up Bar",
+      "date": "2024-11-18",
+      "author": "blendmode",
+      "excerpt": "Transform your plain space into a backyard oasis by embracing your unique pool design. From the shape of the pool to the features it has, everything is customizable when you approach your pool area with the idea of visualizing a dream. What Are Swim Up Bars?…",
+      "image": "/wp-content/uploads/2025/10/b670445-e230-5d85-ba1d-37165e6b6756_tiki-swim-up-pool.jpg"
+    },
     "title": "How Much Does It Cost to Add a Swim-Up Bar – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10168,6 +10474,13 @@
   {
     "slug": "blog__swimply-a-new-way-to-have-your-pool-pay-for-itself",
     "path": "/blog/swimply-a-new-way-to-have-your-pool-pay-for-itself/",
+    "post": {
+      "title": "Swimply – A New Way To Have Your Pool Pay For Itself!",
+      "date": "2024-03-25",
+      "author": "blendmode",
+      "excerpt": "A very large percentage of Americans live in an apartment, condo, or other shared space. Some of those complexes have a pool for the inhabitants, or maybe live in a community with a pool, but these public pools are usually pretty busy, there is often a limit…",
+      "image": "/wp-content/uploads/2025/10/66ae254-f2c6-3b85-3fcf-12fe3451f45e_pool_rental_on_swimply.jpg"
+    },
     "title": "Swimply – A New Way To Have Your Pool Pay For Itself! – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10305,6 +10618,13 @@
   {
     "slug": "blog__the-problem-with-diy-swimming-pool-kits",
     "path": "/blog/the-problem-with-diy-swimming-pool-kits/",
+    "post": {
+      "title": "The Problem With DIY Swimming Pool Kits",
+      "date": "2023-11-28",
+      "author": "blendmode",
+      "excerpt": "You may think that a pool kit is similar to a toy model or assembling furniture. There is the aspect of assembly that makes DIY inground pool kits ring familiar, but it is so much more than just assembling many pieces. An inground pool kit is still a…",
+      "image": "/wp-content/uploads/2025/10/0315747-3d41-72e5-3814-378ee10acb_AdobeStock_481291432.jpeg"
+    },
     "title": "The Problem With DIY Swimming Pool Kits – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10442,6 +10762,13 @@
   {
     "slug": "blog__types-of-swimming-pools",
     "path": "/blog/types-of-swimming-pools/",
+    "post": {
+      "title": "What are the Different Types of Swimming Pools?",
+      "date": "2023-12-12",
+      "author": "blendmode",
+      "excerpt": "There are many different types of swimming pools to choose from. From concrete pools, to fiberglass pools, to vanishing edge pools, and everything further down the line or in between, there isn’t a one-size-fits-all pool for everyone. Each family is unique in…",
+      "image": "/wp-content/uploads/2025/10/31bbb6-3c28-8852-f0ce-03558f4e4ac_AdobeStock_357293297.jpeg"
+    },
     "title": "What are the Different Types of Swimming Pools? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10579,6 +10906,13 @@
   {
     "slug": "blog__vagus-nerve-ice-bath",
     "path": "/blog/vagus-nerve-ice-bath/",
+    "post": {
+      "title": "How The Vagus Nerve Responds To Ice Baths",
+      "date": "2024-12-09",
+      "author": "blendmode",
+      "excerpt": "If you’re dipping your toes into the wonderful world of cold water immersion therapy, you’re in the right place. This article will cover some of the incredible benefits of cold plunging, how it positively impacts one of the most prominent nerves in the body,…",
+      "image": "/wp-content/uploads/2025/10/72cb5f5-3e8f-ddec-ff65-26c6045ef6e_brain_and_active_vagus_nerve.jpg"
+    },
     "title": "How The Vagus Nerve Responds To Ice Baths – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10716,6 +11050,13 @@
   {
     "slug": "blog__what-is-a-gunite-pool",
     "path": "/blog/what-is-a-gunite-pool/",
+    "post": {
+      "title": "What is a Gunite Pool?",
+      "date": "2024-08-14",
+      "author": "blendmode",
+      "excerpt": "If you’ve been working toward having a swimming pool in your backyard, you have likely heard about the big three pool types in the industry: fiberglass pools, vinyl liner pools, and concrete pools. Concrete is by far the sturdiest option of the three, and if…",
+      "image": "/wp-content/uploads/2025/10/465d13d-1e71-f573-2836-86510e53d231_Backyard_pool_in_lanai.jpg"
+    },
     "title": "What is a Gunite Pool? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10853,6 +11194,13 @@
   {
     "slug": "blog__why-pools-expensive",
     "path": "/blog/why-pools-expensive/",
+    "post": {
+      "title": "Why Are Pools So Expensive?",
+      "date": "2024-01-09",
+      "author": "blendmode",
+      "excerpt": "Many people want their own inground pool, but the pricing tends to give most homeowners pause. I was just talking to a pool builder in the Midwest, and they hardly ever build pools for less than $80,000. That price point is bound to give you pause. Yeah, the…",
+      "image": "/wp-content/uploads/2025/10/268f0fe-06d7-d07c-ff4e-6fb46a4fd514_o7QKURHkROmnCplowO9L_AdobeStock_68015783-scaled.jpeg"
+    },
     "title": "Why Are Pools So Expensive? – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -10990,6 +11338,13 @@
   {
     "slug": "blog__why-swimming-pools-create-happy-healthy-families",
     "path": "/blog/why-swimming-pools-create-happy-healthy-families/",
+    "post": {
+      "title": "Why Swimming Pools Create Happy & Healthy Families",
+      "date": "2023-07-28",
+      "author": "blendmode",
+      "excerpt": "Its sad but true that most the people I know, come from broken families, or at the very least have broken relationships or drama with members of their family. I was raised in an environment where family time was highly valued. And when i look back at the…",
+      "image": "/wp-content/uploads/2025/10/image-3.png"
+    },
     "title": "Why Swimming Pools Create Happy & Healthy Families – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11127,6 +11482,7 @@
   {
     "slug": "calculator",
     "path": "/calculator/",
+    "post": null,
     "title": "Pool Cost Calculator – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11224,6 +11580,7 @@
   {
     "slug": "camera-eye",
     "path": "/camera-eye/",
+    "post": null,
     "title": "Camera Eye (AI) Powered Pool Safety System – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11325,6 +11682,7 @@
   {
     "slug": "contractors",
     "path": "/contractors/",
+    "post": null,
     "title": "Professional Services for Pool Contractors – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11474,6 +11832,7 @@
   {
     "slug": "custom-design-package",
     "path": "/custom-design-package/",
+    "post": null,
     "title": "Custom Design Package – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11627,6 +11986,7 @@
   {
     "slug": "diy-program",
     "path": "/diy-program/",
+    "post": null,
     "title": "Homeowner Builder Program – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11776,6 +12136,7 @@
   {
     "slug": "financing",
     "path": "/financing/",
+    "post": null,
     "title": "Financing – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -11897,6 +12258,7 @@
   {
     "slug": "gallery",
     "path": "/gallery/",
+    "post": null,
     "title": "Gallery – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12042,6 +12404,7 @@
   {
     "slug": "gc-home-contractor",
     "path": "/gc-home-contractor/",
+    "post": null,
     "title": "General Contractors and Home Developers – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12191,6 +12554,7 @@
   {
     "slug": "getting-started",
     "path": "/getting-started/",
+    "post": null,
     "title": "Getting Started – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12316,6 +12680,7 @@
   {
     "slug": "how-it-works",
     "path": "/how-it-works/",
+    "post": null,
     "title": "How It Works – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12441,6 +12806,7 @@
   {
     "slug": "index",
     "path": "/",
+    "post": null,
     "title": "DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12586,6 +12952,7 @@
   {
     "slug": "learn-more-first",
     "path": "/learn-more-first/",
+    "post": null,
     "title": "Learn More About DIY’ing Your Dream Pool – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12705,6 +13072,7 @@
   {
     "slug": "live-event-thank-you",
     "path": "/live-event-thank-you/",
+    "post": null,
     "title": "DIY Pools Live Event Thanks – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12806,6 +13174,7 @@
   {
     "slug": "privacy-policy",
     "path": "/privacy-policy/",
+    "post": null,
     "title": "Privacy Policy – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -12931,6 +13300,7 @@
   {
     "slug": "referral",
     "path": "/referral/",
+    "post": null,
     "title": "Referral – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",
@@ -13052,6 +13422,7 @@
   {
     "slug": "terms",
     "path": "/terms/",
+    "post": null,
     "title": "Terms of Service – DIY Pools & Spas",
     "description": null,
     "robots": "max-image-preview:large",

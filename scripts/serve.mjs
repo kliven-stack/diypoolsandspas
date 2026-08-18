@@ -5,6 +5,8 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = new URL('../dist/', import.meta.url).pathname;
+// Honour vercel.json's redirects so local runs behave like production.
+const { redirects = [] } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
 const PORT = Number(process.env.PORT || 4321);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
@@ -15,6 +17,17 @@ const TYPES = {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+
+  const hit = redirects.find((r) => {
+    if (r.source.replace(/\/$/, '') !== url.pathname.replace(/\/$/, '')) return false;
+    return (r.has ?? []).every((h) => h.type === 'query' && url.searchParams.has(h.key));
+  });
+  if (hit) {
+    res.writeHead(hit.permanent ? 308 : 307, { location: hit.destination + url.search });
+    res.end();
+    return;
+  }
+
   let file = path.join(ROOT, decodeURIComponent(url.pathname));
   try {
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');

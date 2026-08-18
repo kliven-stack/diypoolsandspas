@@ -45,6 +45,16 @@
       "permanent": false
     },
     {
+      "source": "/feed",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
       "source": "/blog/Cold-Showers-Boost-Dopamine",
       "destination": "/blog/cold-showers-boost-dopamine/",
       "permanent": true

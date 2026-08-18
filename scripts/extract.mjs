@@ -192,9 +192,29 @@ for (const file of files) {
     rel: $(el).attr('rel'), href: rewriteUrl($(el).attr('href')), sizes: $(el).attr('sizes') || null,
   })).get();
 
+  // Blog posts carry the metadata the RSS feed needs. The published date is read
+  // from the post-info widget's day-archive link, which is unambiguous, rather than
+  // from the human-readable <time> text.
+  let post = null;
+  if ($content.attr('data-elementor-type') === 'single-post') {
+    const dateHref = $content.find('[itemprop="datePublished"] a[href^="/blog/"]').attr('href') || '';
+    const date = /^\/blog\/(\d{4})\/(\d{2})\/(\d{2})\//.exec(dateHref);
+    const $body = $content.find('.elementor-widget-theme-post-content').first();
+    const text = $body.text().replace(/\s+/g, ' ').trim();
+    post = {
+      title: $content.find('.elementor-widget-theme-post-title .elementor-heading-title').first().text().trim()
+        || $('head title').text().replace(/\s*[–-]\s*DIY Pools.*$/i, '').trim(),
+      date: date ? `${date[1]}-${date[2]}-${date[3]}` : null,
+      author: $content.find('[itemprop="author"] .elementor-post-info__item').first().text().trim() || 'blendmode',
+      excerpt: text.slice(0, 260).replace(/\s\S*$/, '') + (text.length > 260 ? '…' : ''),
+      image: $content.find('.elementor-widget-theme-post-featured-image img').first().attr('src') || null,
+    };
+  }
+
   pages.push({
     slug,
     path: urlPath,
+    post,
     title: $('head title').text(),
     description: $('head meta[name="description"]').attr('content') || null,
     robots: $('head meta[name="robots"]').attr('content') || null,
