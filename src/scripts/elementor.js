@@ -185,6 +185,7 @@ function initDesktopMenu(nav) {
     if (!li) return;
     const link = li.querySelector(':scope > a');
     const sub = li.querySelector(':scope > ul.sub-menu');
+    if (!link || !sub) return;
     link.setAttribute('aria-expanded', 'false');
     sub.setAttribute('aria-hidden', 'true');
     sub.setAttribute('aria-expanded', 'false');
@@ -193,9 +194,10 @@ function initDesktopMenu(nav) {
   };
 
   const open = (li) => {
-    if (openItem && openItem !== li) close(openItem);
     const link = li.querySelector(':scope > a');
     const sub = li.querySelector(':scope > ul.sub-menu');
+    if (!link || !sub) return;
+    if (openItem && openItem !== li) close(openItem);
     link.setAttribute('aria-expanded', 'true');
     sub.setAttribute('aria-hidden', 'false');
     sub.setAttribute('aria-expanded', 'true');
@@ -209,6 +211,7 @@ function initDesktopMenu(nav) {
   };
 
   for (const li of parents) {
+    if (!li.querySelector(':scope > a') || !li.querySelector(':scope > ul.sub-menu')) continue;
     li.addEventListener('mouseenter', () => {
       cancelTimers();
       showTimer = setTimeout(() => open(li), SHOW_TIMEOUT);
@@ -774,6 +777,9 @@ onReady(() => {
   initLightbox();
 
   for (const widget of document.querySelectorAll('[data-widget_type]')) {
+    // The sticky spacer is a visibility-hidden clone; wiring its widgets up would
+    // duplicate every document-level listener for no visible effect.
+    if (widget.closest('.elementor-sticky__spacer')) continue;
     const type = widget.getAttribute('data-widget_type');
     if (type === 'nav-menu.default') initNavMenu(widget);
     else if (type === 'nested-accordion.default') initAccordion(widget);
