@@ -5,8 +5,9 @@ A static [Astro](https://astro.build) rebuild of the WordPress/Elementor site at
 verified per `../MIGRATION-PLAYBOOK.md`.
 
 **101 URLs migrated** — 19 pages, 45 blog posts, the category and author archives,
-23 day archives, the paginated listings, plus a client-side `/search/` page and the
-theme's 404 template.
+23 day archives, the paginated listings — plus a client-side `/search/` page, an RSS
+feed, and the theme's 404 template, all of which WordPress served and a static clone
+would otherwise drop.
 
 ```bash
 npm install
@@ -36,11 +37,14 @@ src/
   pages/[...slug].astro  one route renders every cloned URL
   pages/search.astro     replaces WordPress's /?s= lookup
   pages/404.astro        the theme's 404 template → dist/404.html
+  pages/feed.xml.ts      replaces WordPress's /feed/
   scripts/elementor.js   replaces all of the WordPress JavaScript
   components/            ContactForm, PageContent
 public/
   wp/css/                60 stylesheet handles + 7 inline blocks, unmodified
   wp/fonts/              self-hosted latin woff2 (Roboto, Poppins, Cabin, Lato)
+  wp/js/                 the third-party embed loaders that live inside the markup
+  wp/emoji/              the emoji images WordPress substitutes at runtime
   wp-content/uploads/    every image and video the pages reference
 ```
 
@@ -65,6 +69,7 @@ DOM with `scripts/inspect-live.mjs`:
 | Popup / lightbox | Elementor's `dialog-widget` chrome; the popup template is parked out of the flow until opened, as Elementor does |
 | Background video | `.elementor-background-video-container` prepended into `.e-con-inner` |
 | Countdown | ticks from `data-date`, clamped at zero |
+| Background video | sets `src` on the `<video>` WordPress already rendered — Elementor's JS only fills the source in |
 
 ### Environment
 
@@ -114,14 +119,29 @@ node scripts/serve.mjs &      # serves dist/ on :4321, like production
 npm run compare               # computed-style + bounding-box diff vs production
 npm run functional            # behaviour the style diff cannot see
 npm run audit                 # every internal link and asset resolves in dist/
+npm run verify:form           # the Growthmap form path, against a mock endpoint
 ```
 
 `compare` loads each page from production and from the clone at **1440 / 900 /
 390 px** and diffs position, size, font, colour, background, display, padding,
 margin and text-align for every element with an Elementor `data-id`, plus the page
 landmarks and total document height. Results land in `_extract/compare-report.json`.
-Carousels are pinned to their first slide before measuring, and video requests are
-blocked on both sides, so runs are deterministic.
+
+Making that diff trustworthy took four adjustments, each of which was otherwise
+inventing differences that were not there:
+
+- carousels are pinned to their first slide, since both sides autoplay;
+- video, the third-party form widgets and analytics are blocked on both sides;
+- measurement waits for `document.fonts.ready` — production serves large
+  unsubsetted TTFs and swaps them in much later than the clone's woff2, which
+  changes where text wraps;
+- production's emoji images are served from the local mirror, because s.w.org
+  rate-limits repeated headless traffic and a failed one falls back to alt text.
+
+`npm run functional` covers what geometry cannot: hover menus including the
+pointer's trip across the gap to the submenu, the burger panel at two widths,
+sticky behaviour, accordion, carousel autoplay and pagination, gallery columns and
+the lightbox, the popup, video playback, the countdown, and a search round-trip.
 
 ---
 
