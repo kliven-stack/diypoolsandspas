@@ -15,6 +15,12 @@ const ORIGIN = 'https://diypoolsandspas.com';
 const ORIGIN_ESC = 'https:\\/\\/diypoolsandspas.com';
 
 // Hosts whose assets we mirror into public/ so the clone has no third-party image deps.
+// LeadConnector widget ids → the variant of our replacement form.
+const LEAD_FORMS = {
+  '2jK8jNaBfI31GhwYUzEy': 'registration',
+  'RtXWyXrAdQDICtXKwk4g': 'referral',
+};
+
 const MIRRORED_HOSTS = new Set(['www.truist.com', 'content.truist.com']);
 const extPath = (u) => '/wp/ext/' + new URL(u).host + new URL(u).pathname;
 
@@ -86,6 +92,18 @@ function cleanFragment($, $el) {
       $e.attr('style', s.split(ORIGIN).join(''));
     }
   });
+  // The two LeadConnector lead forms are wrapped in markers so the page can swap
+  // in our own static form when a Growthmap endpoint is configured (playbook §4b).
+  // The survey funnel and the Calendly embed stay as they are — they are GoHighLevel
+  // flows on the client's own subdomain, not contact forms.
+  for (const [formId, variant] of Object.entries(LEAD_FORMS)) {
+    $el.find(`iframe[src*="${formId}"]`).each((i, el) => {
+      const $frame = $(el);
+      $frame.before(`<!--gm-form:${variant}:start-->`);
+      $frame.after(`<!--gm-form:${variant}:end-->`);
+    });
+  }
+
   // WordPress search posts to /?s=…; the static clone resolves it on a real page.
   $el.find('form.e-search-form').attr('action', '/search/');
   // WordPress-only endpoints that do not exist on the clone.

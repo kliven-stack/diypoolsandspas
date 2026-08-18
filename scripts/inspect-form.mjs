@@ -1,39 +1,54 @@
 // The WordPress pages embed LeadConnector (GoHighLevel) form widgets in iframes.
-// Read the real field set, labels, options and rendered height straight from the
-// widget so our own form can replace it without changing the page geometry
+// The widget host resets direct requests, so read it through the page that embeds
+// it — the real field set, labels, options and rendered height at each breakpoint
 // (playbook §7.5).
 import { chromium } from 'playwright';
 
-const WIDGETS = process.argv.slice(2);
+const TARGETS = [
+  ['/diy-program/', 800],
+  ['/diy-program/', 390],
+  ['/how-it-works/', 800],
+  ['/referral/', 800],
+];
+
 const b = await chromium.launch();
-for (const url of WIDGETS) {
-  for (const width of [800, 390]) {
-    const ctx = await b.newContext({ viewport: { width, height: 1200 } });
-    const p = await ctx.newPage();
-    try {
-      await p.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
-      await p.waitForTimeout(2500);
-      const info = await p.evaluate(() => ({
-        title: document.title,
-        height: document.body.scrollHeight,
-        fields: [...document.querySelectorAll('input, select, textarea')].map((el) => ({
-          tag: el.tagName.toLowerCase(),
-          type: el.type || null,
-          name: el.name || el.id || null,
-          placeholder: el.placeholder || null,
-          required: el.required || el.getAttribute('aria-required') === 'true',
-          label: (el.closest('.form-group, .field, div')?.querySelector('label')?.textContent || '').trim().slice(0, 80),
-          options: el.tagName === 'SELECT' ? [...el.options].map((o) => o.text) : undefined,
-        })),
-        buttons: [...document.querySelectorAll('button, input[type=submit]')].map((el) => el.textContent.trim() || el.value),
-        consent: [...document.querySelectorAll('p, span, label')].map((el) => el.textContent.trim()).filter((t) => /consent|agree|terms|privacy|msg|sms/i.test(t)).slice(0, 4),
-      }));
-      console.log(`\n=== ${url} @${width}`);
-      console.log(JSON.stringify(info, null, 1));
-    } catch (e) {
-      console.log(`\n=== ${url} @${width} FAILED: ${e.message}`);
-    }
-    await ctx.close();
+for (const [path, width] of TARGETS) {
+  const ctx = await b.newContext({ viewport: { width, height: 1200 } });
+  await ctx.route('**/*.{mp4,mov,webm}', (r) => r.abort());
+  const p = await ctx.newPage();
+  await p.bringToFront();
+  await p.goto('https://diypoolsandspas.com' + path, { waitUntil: 'load', timeout: 90000 });
+  await p.waitForTimeout(6000);
+
+  console.log(`\n===== ${path} @${width}`);
+  for (const el of await p.locator('iframe').all()) {
+    const src = await el.getAttribute('src');
+    const box = await el.boundingBox();
+    console.log(`iframe ${src}`);
+    console.log('  box:', box && { w: Math.round(box.width), h: Math.round(box.height) });
   }
+  for (const frame of p.frames()) {
+    if (!/leadconnector|links\.diypools|ludicrous/.test(frame.url())) continue;
+    try {
+      const info = await frame.evaluate(() => ({
+        height: document.body.scrollHeight,
+        heading: (document.querySelector('h1,h2,h3')?.textContent || '').trim(),
+        fields: [...document.querySelectorAll('input, select, textarea')]
+          .filter((el) => el.type !== 'hidden')
+          .map((el) => ({
+            tag: el.tagName.toLowerCase(), type: el.type || null, name: el.name || el.id || null,
+            placeholder: el.placeholder || null, required: el.required || el.getAttribute('aria-required') === 'true',
+            label: (document.querySelector(`label[for="${el.id}"]`)?.textContent || '').trim().slice(0, 60),
+            options: el.tagName === 'SELECT' ? [...el.options].map((o) => o.text) : undefined,
+          })),
+        buttons: [...document.querySelectorAll('button, input[type=submit]')].map((el) => (el.textContent || el.value || '').trim()).filter(Boolean),
+        smallprint: [...document.querySelectorAll('p, span, label, div')].map((el) => el.textContent.trim())
+          .filter((t) => t.length > 30 && t.length < 400 && /consent|agree|terms|privacy|msg|sms|rates/i.test(t)).slice(0, 3),
+      }));
+      console.log('  frame:', frame.url());
+      console.log('  ', JSON.stringify(info, null, 1).replace(/\n/g, '\n  '));
+    } catch (e) { console.log('  frame read failed:', e.message); }
+  }
+  await ctx.close();
 }
 await b.close();

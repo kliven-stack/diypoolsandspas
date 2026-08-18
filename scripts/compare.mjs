@@ -118,6 +118,7 @@ for (const width of widths) {
 
 await browser.close();
 await mkdir(ROOT + '_extract', { recursive: true });
-await writeFile(ROOT + '_extract/compare-report.json', JSON.stringify(report, null, 2));
+const REPORT = ROOT + (process.env.REPORT_PATH || '_extract/compare-report.json');
+await writeFile(REPORT, JSON.stringify(report, null, 2));
 const total = report.reduce((n, r) => n + r.diffs.length, 0);
-console.log(`\n${report.length} comparisons, ${total} diffs → _extract/compare-report.json`);
+console.log(`\n${report.length} comparisons, ${total} diffs → ${REPORT}`);

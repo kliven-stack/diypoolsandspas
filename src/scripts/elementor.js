@@ -527,6 +527,35 @@ function initGallery(widget) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Search widget
+ *
+ * The markup ships with `.e-search.hidden` (display:none) and Elementor reveals
+ * it on init, after measuring the icons into the two custom properties the
+ * compiled CSS uses for the input's inline padding.
+ * ------------------------------------------------------------------ */
+function initSearch(widget) {
+  const search = widget.querySelector('search.e-search');
+  const input = widget.querySelector('.e-search-input');
+  if (!search) return;
+
+  const labelIcon = widget.querySelector('.e-search-label svg, .e-search-label i');
+  const clearIcon = widget.querySelector('.e-search-input-wrapper > svg, .e-search-input-wrapper > i');
+  // `.hidden` only zeroes opacity/visibility here, so the icons still measure.
+  widget.style.setProperty('--e-search-icon-label-absolute-width', `${labelIcon ? labelIcon.getBoundingClientRect().width : 0}px`);
+  widget.style.setProperty('--e-search-icon-clear-absolute-width', `${clearIcon ? clearIcon.getBoundingClientRect().width : 0}px`);
+
+  if (!labelIcon) input?.classList.add('no-icon-label');
+  search.classList.remove('hidden');
+
+  if (input && clearIcon) {
+    const sync = () => clearIcon.classList.toggle('hidden', input.value === '');
+    input.addEventListener('input', sync);
+    clearIcon.addEventListener('click', () => { input.value = ''; sync(); input.focus(); });
+    sync();
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * Hosted video widget: the poster overlay hands off to the <video>.
  * ------------------------------------------------------------------ */
 function initVideoWidget(widget) {
@@ -749,5 +778,6 @@ onReady(() => {
     else if (type === 'gallery.default') initGallery(widget);
     else if (type === 'video.default') initVideoWidget(widget);
     else if (type === 'countdown.default') initCountdown(widget);
+    else if (type === 'search.default') initSearch(widget);
   }
 });
