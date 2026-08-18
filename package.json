@@ -22,7 +22,8 @@
     "search": "node scripts/build-search-index.mjs",
     "compare": "node scripts/compare.mjs",
     "functional": "node scripts/functional.mjs",
-    "audit": "node scripts/audit.mjs"
+    "audit": "node scripts/audit.mjs",
+    "verify:form": "node scripts/verify-form.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

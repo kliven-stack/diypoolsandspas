@@ -17,8 +17,9 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // Day archives and the search shell are navigational leftovers, not content.
-      filter: (page) => !/\/blog\/\d{4}\/|\/search\/|\/404/.test(page),
+      // Match what WordPress listed: pages and posts plus the two archive roots.
+      // Day archives, paginated listings and the search shell stay out.
+      filter: (page) => !/\/blog\/\d{4}\/|\/page\/\d+\/|\/search\/|\/404/.test(page),
     }),
   ],
 
