@@ -4,6 +4,7 @@
 // WordPress renders in a result list.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import * as cheerio from 'cheerio';
+import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -11,6 +12,21 @@ const FRAG = path.join(ROOT, 'src/fragments');
 const pages = JSON.parse(await readFile(path.join(ROOT, 'src/data/pages.json'), 'utf8'));
 
 const entries = new Map();
+
+/** Readable text of a post, for full-text matching. */
+const bodyCache = new Map();
+function postBody(url) {
+  if (bodyCache.has(url)) return bodyCache.get(url);
+  const slug = 'page-' + url.replace(/^\/|\/$/g, '').replace(/\//g, '__');
+  let text = '';
+  try {
+    const $ = cheerio.load(fs.readFileSync(path.join(FRAG, `${slug}.html`), 'utf8'));
+    $('script, style, iframe, header, footer').remove();
+    text = $('.elementor-widget-theme-post-content').text().replace(/\s+/g, ' ').trim().slice(0, 6000);
+  } catch { /* archive-only entry */ }
+  bodyCache.set(url, text);
+  return text;
+}
 
 // Posts: parse the category archive listings.
 for (const file of (await readdir(FRAG)).filter((f) => /^page-blog__category__/.test(f))) {
@@ -26,6 +42,8 @@ for (const file of (await readdir(FRAG)).filter((f) => /^page-blog__category__/.
       excerpt: $a.find('> p').first().text().trim(),
       image: $a.find('img').first().attr('src') || null,
       type: 'post',
+      // WordPress searched full post content, so the index carries it too.
+      body: postBody(url),
     });
   });
 }

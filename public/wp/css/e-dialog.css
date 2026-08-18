@@ -1,0 +1,97 @@
+/* Base chrome for Elementor's dialogs (popups and the image lightbox).
+
+   Elementor ships these rules inside its JavaScript bundle rather than in any
+   stylesheet the page links, so they are not part of the cloned CSS. Values were
+   read off the live site's computed styles; the per-popup overrides that follow in
+   elementor-post-<id>.css (overlay colour, width, radius) still win on specificity,
+   exactly as they do on WordPress. */
+
+.dialog-widget {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.dialog-lightbox-widget {
+  background-color: rgb(0 0 0 / 0.8);
+}
+
+.dialog-widget-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100%;
+  max-height: 100%;
+  overflow: clip;
+  background-color: #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 30px rgb(0 0 0 / 0.3), 0 0 8px -5px rgb(0 0 0 / 0.3);
+}
+
+.dialog-message {
+  display: flex;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: auto;
+}
+
+.dialog-close-button {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  z-index: 9999;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* The lightbox frames an image rather than a panel, so it drops the panel chrome
+   and fills the viewport. */
+.elementor-lightbox .dialog-widget-content {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  transform: none;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.elementor-lightbox .dialog-message {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.elementor-lightbox-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.elementor-lightbox-image img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.elementor-lightbox .elementor-swiper-button {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  padding: 10px;
+  color: #fff;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+}
+
+.elementor-lightbox .elementor-swiper-button-prev { inset-inline-start: 10px; }
+.elementor-lightbox .elementor-swiper-button-next { inset-inline-end: 10px; }

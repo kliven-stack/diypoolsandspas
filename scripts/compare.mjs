@@ -64,6 +64,12 @@ for (const width of widths) {
   await ctx.route('**/*.{mp4,mov,webm}', (r) => r.abort());
   await ctx.route('**://*.googletagmanager.com/**', (r) => r.abort());
   await ctx.route('**://*.google-analytics.com/**', (r) => r.abort());
+  // Third-party form/booking widgets render differently run to run (and the widget
+  // host rate-limits headless traffic), so their iframes are blocked on both sides.
+  // Their boxes are sized by the page's own CSS, so the geometry stays comparable.
+  await ctx.route('**://links.diypoolsandspas.com/**', (r) => r.abort());
+  await ctx.route('**://*.calendly.com/**', (r) => r.abort());
+  await ctx.route('**://calendly.com/**', (r) => r.abort());
 
   for (const page of targets) {
     const measure = async (origin) => {

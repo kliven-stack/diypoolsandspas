@@ -573,27 +573,38 @@ function initVideoWidget(widget) {
 }
 
 /* ------------------------------------------------------------------ *
- * Container background video: Elementor prepends the player into `.e-con-inner`.
+ * Container background video
+ *
+ * WordPress already renders the container and an empty <video> into
+ * `.e-con-inner`; Elementor's JS only fills in the `src`. Setting the source on
+ * the existing element is the whole contract — creating a second player would
+ * leave the server-rendered one silently blank.
  * ------------------------------------------------------------------ */
 function initBackgroundVideo() {
   for (const el of document.querySelectorAll('[data-settings]')) {
     const s = settingsOf(el);
     if (s.background_background !== 'video' || !s.background_video_link) continue;
-    if (el.querySelector(':scope > .e-con-inner > .elementor-background-video-container')) continue;
 
-    const host = el.querySelector(':scope > .e-con-inner') || el;
-    const container = document.createElement('div');
-    container.className = 'elementor-background-video-container';
-    const video = document.createElement('video');
-    video.className = 'elementor-background-video-hosted';
-    video.setAttribute('role', 'presentation');
+    let video = el.querySelector(':scope > .e-con-inner > .elementor-background-video-container > video, :scope > .elementor-background-video-container > video');
+
+    if (!video) {
+      const host = el.querySelector(':scope > .e-con-inner') || el;
+      const container = document.createElement('div');
+      container.className = 'elementor-background-video-container';
+      video = document.createElement('video');
+      video.className = 'elementor-background-video-hosted';
+      video.setAttribute('role', 'presentation');
+      container.append(video);
+      host.prepend(container);
+    }
+
     video.autoplay = true;
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
-    video.src = s.background_video_link;
-    container.append(video);
-    host.prepend(container);
+    if (!video.getAttribute('src')) video.src = s.background_video_link;
+    // Autoplay only starts once a source exists, and only for a muted element.
+    video.play?.().catch(() => { /* blocked by policy — the poster still shows */ });
   }
 }
 
@@ -721,40 +732,32 @@ function openLightbox(group, links, startIndex) {
   figure.className = 'elementor-lightbox-image';
   const img = document.createElement('img');
   img.decoding = 'async';
+  img.alt = '';
   figure.append(img);
   message.append(figure);
-  Object.assign(figure.style, { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' });
-  Object.assign(img.style, { maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain' });
 
   const render = () => { img.src = links[index].getAttribute('href'); };
+  const step = (dir) => { index = (index + dir + links.length) % links.length; render(); };
 
   if (links.length > 1) {
     for (const [dir, label, path] of [
       [-1, 'Previous', 'M646 125L333 500 646 875'],
       [1, 'Next', 'M354 125L667 500 354 875'],
     ]) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = dir < 0 ? 'elementor-swiper-button elementor-swiper-button-prev' : 'elementor-swiper-button elementor-swiper-button-next';
-      btn.setAttribute('aria-label', label);
-      btn.innerHTML = `<svg viewBox="0 0 1000 1000" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="90"><path d="${path}"/></svg>`;
-      Object.assign(btn.style, {
-        position: 'absolute', top: '50%', transform: 'translateY(-50%)', zIndex: '1',
-        background: 'none', border: '0', color: '#fff', cursor: 'pointer', padding: '10px',
-        [dir < 0 ? 'left' : 'right']: '10px',
-      });
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        index = (index + dir + links.length) % links.length;
-        render();
-      });
-      root.querySelector('.dialog-widget-content').append(btn);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `elementor-swiper-button elementor-swiper-button-${dir < 0 ? 'prev' : 'next'}`;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = `<svg viewBox="0 0 1000 1000" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="90"><path d="${path}"/></svg>`;
+      button.addEventListener('click', (e) => { e.stopPropagation(); step(dir); });
+      root.querySelector('.dialog-widget-content').append(button);
     }
-    document.addEventListener('keydown', (e) => {
-      if (!root.isConnected) return;
-      if (e.key === 'ArrowRight') { index = (index + 1) % links.length; render(); }
-      if (e.key === 'ArrowLeft') { index = (index - 1 + links.length) % links.length; render(); }
-    });
+    const onKey = (e) => {
+      if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.addEventListener('keydown', onKey);
   }
 
   render();

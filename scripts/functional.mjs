@@ -58,18 +58,29 @@ const open = async (path, width = 1440, height = 900) => {
   await page.waitForTimeout(200);
   check('nav: stays open crossing the gap to a submenu item', survivedGap && (await shown()) === 'block');
 
-  await fineMove(page, 300, 700);
-  await page.waitForTimeout(300);
+  // The close is on a timer, so it must still be open shortly after leaving.
+  await page.mouse.move(300, 700);
+  await page.waitForTimeout(200);
   const stillOpenEarly = (await shown()) === 'block';
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(700);
   check('nav: closes ~500ms after leaving, not instantly', stillOpenEarly && (await shown()) === 'none');
 
-  await page.locator(`${parent} > a`).first().click();
-  await page.waitForTimeout(300);
-  const openedByClick = (await shown()) === 'block';
+  // Production behaviour (verified against the live site): hovering a parent opens
+  // it, so the click that follows toggles it shut, and the next click reopens it.
+  await fineMove(page, box.x + box.width / 2 - 6, box.y + box.height / 2);
+  await page.waitForTimeout(400);
+  const openOnHover = (await shown()) === 'block';
+  await page.mouse.down(); await page.mouse.up();
+  await page.waitForTimeout(350);
+  const closedByClick = (await shown()) === 'none';
+  await page.mouse.down(); await page.mouse.up();
+  await page.waitForTimeout(350);
+  check('nav: click toggles an open submenu shut, then reopens it',
+    openOnHover && closedByClick && (await shown()) === 'block');
+
   await page.mouse.click(600, 700);
-  await page.waitForTimeout(300);
-  check('nav: click toggles, outside click closes', openedByClick && (await shown()) === 'none');
+  await page.waitForTimeout(350);
+  check('nav: outside click closes', (await shown()) === 'none');
 
   check('nav: parent link has SmartMenus a11y attributes', await page.evaluate((s) => {
     const a = document.querySelector(s + ' > a');
@@ -204,9 +215,15 @@ for (const width of [900, 390]) {
 
   await page.locator('.e-gallery-item').first().click();
   await page.waitForTimeout(700);
-  check('lightbox: opens over the page', await page.evaluate(() => {
+  check('lightbox: opens full-screen over the page', await page.evaluate(() => {
     const l = document.querySelector('.elementor-lightbox');
-    return !!l && getComputedStyle(l).position === 'fixed' && !!l.querySelector('img[src]');
+    if (!l) return false;
+    const cs = getComputedStyle(l);
+    const r = l.getBoundingClientRect();
+    return cs.position === 'fixed'
+      && cs.backgroundColor === 'rgba(0, 0, 0, 0.8)'
+      && Math.round(r.width) === document.documentElement.clientWidth
+      && !!l.querySelector('img[src]');
   }));
   const firstSrc = await page.evaluate(() => document.querySelector('.elementor-lightbox img').src);
   await page.locator('.elementor-swiper-button-next').click();
@@ -238,9 +255,13 @@ for (const width of [900, 390]) {
     const body = modal.querySelector('.elementor-location-popup');
     return !!body && body.getBoundingClientRect().height > 100;
   }));
-  await page.locator('.dialog-close-button').click();
+  // This popup's compiled CSS hides the close button (`display:none`), same as
+  // production, so the ways out are the backdrop and Escape.
+  check('popup: close button hidden, as on production', await page.evaluate(() =>
+    getComputedStyle(document.querySelector('.elementor-popup-modal .dialog-close-button')).display === 'none'));
+  await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
-  check('popup: closes', await page.evaluate(() => !document.querySelector('.elementor-popup-modal')));
+  check('popup: Escape closes', await page.evaluate(() => !document.querySelector('.elementor-popup-modal')));
   await ctx.close();
 }
 

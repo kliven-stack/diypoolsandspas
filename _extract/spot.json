@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/calculator/",
+    "width": 1440,
+    "checked": 14,
+    "diffs": [
+      {
+        "key": "id:e97705a",
+        "kind": "h",
+        "live": 822,
+        "clone": 978
+      },
+      {
+        "key": "id:2b116de",
+        "kind": "h",
+        "live": 30,
+        "clone": 186
+      },
+      {
+        "key": "id:26b0507",
+        "kind": "y",
+        "live": 1091,
+        "clone": 1247
+      },
+      {
+        "key": "id:a9ec60f",
+        "kind": "y",
+        "live": 1155,
+        "clone": 1311
+      },
+      {
+        "key": "id:160d3a9",
+        "kind": "y",
+        "live": 1266,
+        "clone": 1422
+      },
+      {
+        "key": "sel:body",
+        "kind": "h",
+        "live": 1549,
+        "clone": 1705
+      },
+      {
+        "key": "sel:[data-elementor-type=\"wp-page\"]",
+        "kind": "h",
+        "live": 1549,
+        "clone": 1705
+      },
+      {
+        "key": "__page",
+        "kind": "page-height",
+        "live": 1549,
+        "clone": 1705
+      }
+    ],
+    "extra": []
+  }
+]

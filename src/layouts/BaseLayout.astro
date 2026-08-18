@@ -43,6 +43,10 @@ const PRELOAD_FONTS = [
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
     ))}
 
+    {/* Elementor keeps its dialog chrome inside its JS bundle, so it is not one of
+        the handles the page linked; the per-popup overrides that follow still win. */}
+    <link rel="stylesheet" href="/wp/css/e-dialog.css" />
+
     {page.css.map((css) => <link rel="stylesheet" href={`/wp/css/${css.name}.css`} />)}
 
     {page.favicons.map((icon) => (
