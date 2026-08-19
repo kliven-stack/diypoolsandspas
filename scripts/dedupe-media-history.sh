@@ -17,8 +17,9 @@ FINAL_TREE=$(git rev-parse "HEAD:$UPLOADS")
 echo "replaying $BRANCH with $UPLOADS pinned to $FINAL_TREE"
 
 parent=""
-export GIT_INDEX_FILE=".git/dedupe-index"
-trap 'rm -f "$GIT_INDEX_FILE"' EXIT
+SCRATCH_INDEX=".git/dedupe-index"
+export GIT_INDEX_FILE="$SCRATCH_INDEX"
+trap 'rm -f "$SCRATCH_INDEX"' EXIT
 
 for commit in $(git rev-list --reverse "$BRANCH"); do
   rm -f "$GIT_INDEX_FILE"
@@ -41,7 +42,7 @@ for commit in $(git rev-list --reverse "$BRANCH"); do
 done
 
 unset GIT_INDEX_FILE
-git reset --hard "$parent"
+git reset --hard "$parent" >/dev/null
 git reflog expire --expire=now --all
 git gc --prune=now --quiet
 echo "done — .git is now $(du -sh .git | cut -f1)"
