@@ -81,17 +81,64 @@
   object-fit: contain;
 }
 
+/* Close button and arrows: geometry and colour taken from the live lightbox
+   (30px button with a 20px icon at the top right; full-height 15% hit areas at the
+   sides, 25px icons). The icons need explicit sizing — an SVG with no width
+   collapses the button to zero and the control disappears. Hover/focus picks up the
+   site blue from the Elementor kit rather than the original's static grey. */
+.elementor-lightbox .dialog-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 13px;
+  inset-inline-end: 15px;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+  font-size: 20px;
+  color: rgb(237 237 237 / 0.9);
+  transition: color 0.2s;
+}
+
+.elementor-lightbox .dialog-close-button svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 .elementor-lightbox .elementor-swiper-button {
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   z-index: 1;
-  padding: 10px;
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15%;
+  min-width: 44px;
+  padding: 0;
+  font-size: 25px;
+  color: rgb(237 237 237 / 0.9);
   cursor: pointer;
   background: none;
   border: 0;
-  transform: translateY(-50%);
+  transition: color 0.2s;
 }
 
-.elementor-lightbox .elementor-swiper-button-prev { inset-inline-start: 10px; }
-.elementor-lightbox .elementor-swiper-button-next { inset-inline-end: 10px; }
+.elementor-lightbox .elementor-swiper-button svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+}
+
+.elementor-lightbox .elementor-swiper-button-prev { inset-inline-start: 0; }
+.elementor-lightbox .elementor-swiper-button-next { inset-inline-end: 0; }
+
+.elementor-lightbox .dialog-close-button:hover,
+.elementor-lightbox .dialog-close-button:focus-visible,
+.elementor-lightbox .elementor-swiper-button:hover,
+.elementor-lightbox .elementor-swiper-button:focus-visible {
+  /* --e-global-color-486e7cd from the Elementor kit */
+  color: #2980b9;
+}

@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage(); await p.bringToFront();
+await p.goto('http://localhost:4321/gallery/', { waitUntil: 'load' });
+await p.waitForTimeout(1200);
+await p.locator('.e-gallery-item').first().click();
+await p.waitForTimeout(800);
+const read = (sel) => p.evaluate((s) => getComputedStyle(document.querySelector(s)).color, sel);
+console.log('next  rest :', await read('.elementor-swiper-button-next'));
+await p.locator('.elementor-swiper-button-next').hover();
+await p.waitForTimeout(500);
+console.log('next  hover:', await read('.elementor-swiper-button-next'));
+console.log('close rest :', await read('.dialog-close-button'));
+await p.locator('.elementor-lightbox .dialog-close-button').hover();
+await p.waitForTimeout(500);
+console.log('close hover:', await read('.dialog-close-button'));
+console.log('close click closes:', await (async () => {
+  await p.locator('.elementor-lightbox .dialog-close-button').click();
+  await p.waitForTimeout(400);
+  return p.evaluate(() => !document.querySelector('.elementor-lightbox'));
+})());
+await b.close();

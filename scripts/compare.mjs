@@ -47,7 +47,12 @@ const PROBE = () => {
     if (key in out) continue;
     push(key, el);
   }
-  for (const sel of ['body', 'header.elementor-location-header', 'footer.elementor-location-footer', 'main#content', '[data-elementor-type="wp-page"]', '[data-elementor-type="single-post"]', '[data-elementor-type="archive"]']) {
+  for (const sel of ['body', 'header.elementor-location-header', 'footer.elementor-location-footer', 'main#content', '[data-elementor-type="wp-page"]', '[data-elementor-type="single-post"]', '[data-elementor-type="archive"]',
+    // The container is CSS-sized, so it is comparable here. The <video> inside it is
+    // not: this run blocks media on both sides, and production only sizes its player
+    // once the file loads. That geometry is checked by scripts/compare-video.mjs,
+    // which loads the videos for real.
+    '.elementor-background-video-container']) {
     const el = document.querySelector(sel);
     if (el) push(`sel:${sel}`, el);
   }

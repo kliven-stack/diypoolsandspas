@@ -69,7 +69,7 @@ DOM with `scripts/inspect-live.mjs`:
 | Popup / lightbox | Elementor's `dialog-widget` chrome; the popup template is parked out of the flow until opened, as Elementor does |
 | Background video | `.elementor-background-video-container` prepended into `.e-con-inner` |
 | Countdown | ticks from `data-date`, clamped at zero |
-| Background video | sets `src` on the `<video>` WordPress already rendered — Elementor's JS only fills the source in |
+| Background video | sets `src` on the `<video>` WordPress already rendered — Elementor's JS only fills the source in — then scales it from the *section* so it covers rather than letterboxes |
 
 ### Environment
 
@@ -117,6 +117,7 @@ npm run build
 node scripts/serve.mjs &      # serves dist/ on :4321, like production
 
 npm run compare               # computed-style + bounding-box diff vs production
+npm run compare:video         # background-video geometry, with media loaded
 npm run functional            # behaviour the style diff cannot see
 npm run audit                 # every internal link and asset resolves in dist/
 npm run verify:form           # the Growthmap form path, against a mock endpoint
@@ -138,6 +139,10 @@ inventing differences that were not there:
 - production's emoji images are served from the local mirror, because s.w.org
   rate-limits repeated headless traffic and a failed one falls back to alt text.
 
+Blocking media has a cost: production only sizes its background-video player once
+the file loads, so the main sweep cannot judge that geometry. `npm run compare:video`
+covers it separately, loading the videos for real on both sides.
+
 `npm run functional` covers what geometry cannot: hover menus including the
 pointer's trip across the gap to the submenu, the burger panel at two widths,
 sticky behaviour, accordion, carousel autoplay and pagination, gallery columns and
@@ -150,7 +155,8 @@ Last full run, against production on 2026-08-19:
 | Check | Result |
 | --- | --- |
 | `npm run compare` | **303 comparisons — 101 URLs × 3 widths, 8,808 landmark nodes, 0 differences** |
-| `npm run functional` | 55/55 passed |
+| `npm run compare:video` | 18 background-video boxes across 6 pages × 3 widths, all matching |
+| `npm run functional` | 61/61 passed |
 | `npm run audit` | 7,924 references; no broken link beyond the four production already has |
 | `npm run verify:form` | 10/10 passed against a mock endpoint |
 

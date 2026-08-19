@@ -229,6 +229,27 @@ for (const width of [900, 390]) {
   await page.locator('.elementor-swiper-button-next').click();
   await page.waitForTimeout(400);
   check('lightbox: next advances', await page.evaluate((s) => document.querySelector('.elementor-lightbox img').src !== s, firstSrc));
+
+  check('lightbox: close button is visible and sized', await page.evaluate(() => {
+    const b = document.querySelector('.elementor-lightbox .dialog-close-button');
+    const svg = b?.querySelector('svg');
+    if (!b || !svg) return false;
+    const bb = b.getBoundingClientRect();
+    const sb = svg.getBoundingClientRect();
+    return bb.width >= 24 && bb.height >= 24 && sb.width >= 16 && sb.height >= 16;
+  }));
+
+  const BRAND_BLUE = 'rgb(41, 128, 185)';
+  await page.locator('.elementor-swiper-button-next').hover();
+  await page.waitForTimeout(350);
+  check('lightbox: arrows turn the site blue on hover',
+    (await page.evaluate(() => getComputedStyle(document.querySelector('.elementor-swiper-button-next')).color)) === BRAND_BLUE);
+  await page.locator('.elementor-lightbox .dialog-close-button').hover();
+  await page.waitForTimeout(350);
+  check('lightbox: close turns the site blue on hover',
+    (await page.evaluate(() => getComputedStyle(document.querySelector('.elementor-lightbox .dialog-close-button')).color)) === BRAND_BLUE);
+
+  await page.mouse.move(720, 450);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   check('lightbox: Escape closes', await page.evaluate(() => !document.querySelector('.elementor-lightbox')));
@@ -277,10 +298,33 @@ for (const width of [900, 390]) {
     const w = document.querySelector('.elementor-widget-video');
     return !w.querySelector('.elementor-custom-embed-image-overlay');
   }));
-  check('background video: player injected into the container', await page.evaluate(() => {
+  check('background video: source set on the server-rendered player', await page.evaluate(() => {
     const v = document.querySelector('.elementor-background-video-container video.elementor-background-video-hosted');
     return !!v && v.muted && v.loop && v.autoplay && v.getAttribute('src').startsWith('/wp-content/');
   }));
+  await ctx.close();
+}
+
+/* ---------------------------------------------------------------- background video fit */
+// The player is sized from the container, not from the file, so it has to cover the
+// section at every width. It letterboxed badly on mobile before this was checked.
+for (const [width, height] of [[1440, 900], [900, 800], [390, 844]]) {
+  const ctx = await browser.newContext({ viewport: { width, height } });
+  const page = await ctx.newPage();
+  await page.bringToFront();
+  await page.goto(ORIGIN + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(1500);
+  const fit = await page.evaluate(() => {
+    const container = document.querySelector('.elementor-background-video-container');
+    const video = container?.querySelector('video');
+    if (!container || !video) return null;
+    const c = container.getBoundingClientRect();
+    const v = video.getBoundingClientRect();
+    return { cw: Math.round(c.width), ch: Math.round(c.height), vw: Math.round(v.width), vh: Math.round(v.height) };
+  });
+  check(`background video @${width}: covers its section`,
+    !!fit && fit.vw >= fit.cw - 1 && fit.vh >= fit.ch - 1,
+    fit && `${fit.vw}x${fit.vh} over ${fit.cw}x${fit.ch}`);
   await ctx.close();
 }
 

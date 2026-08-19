@@ -606,9 +606,36 @@ function initBackgroundVideo() {
     video.playsInline = true;
     video.loop = true;
     if (!video.getAttribute('src')) video.src = s.background_video_link;
+
+    // Elementor sizes the player from the *container*, not from the video's own
+    // dimensions: whichever axis is short gets 100% and the other overflows, so the
+    // frame always covers. Without this the video falls back to its intrinsic
+    // aspect ratio and letterboxes — badly on mobile, where the section is tall.
+    const ratio = aspectRatio(s.background_video_ratio);
+    const fit = () => {
+      // Size against the video container, which is pinned to the whole section —
+      // not against `.e-con-inner`, which is the boxed content column and is
+      // narrower on every boxed layout.
+      const host = video.parentElement ?? el;
+      const { width, height } = host.getBoundingClientRect();
+      if (!width || !height) return;
+      const widthIsFixed = width / height > ratio;
+      video.style.width = widthIsFixed ? '100%' : `${height * ratio}px`;
+      video.style.height = widthIsFixed ? `${width / ratio}px` : '100%';
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    video.addEventListener('loadedmetadata', fit);
+
     // Autoplay only starts once a source exists, and only for a muted element.
     video.play?.().catch(() => { /* blocked by policy — the poster still shows */ });
   }
+}
+
+/** Elementor's background-video ratio setting, defaulting to 16:9. */
+function aspectRatio(setting) {
+  const [w, h] = String(setting || '16:9').split(':').map(Number);
+  return w > 0 && h > 0 ? w / h : 16 / 9;
 }
 
 /* ------------------------------------------------------------------ *
@@ -665,7 +692,7 @@ function dialog(id, extraClass) {
   root.tabIndex = 0;
   root.innerHTML = `
     <div class="dialog-widget-content dialog-lightbox-widget-content">
-      <a role="button" tabindex="0" aria-label="Close" href="#" class="dialog-close-button dialog-lightbox-close-button">
+      <a role="button" tabindex="0" aria-label="Close (Esc)" href="#" class="dialog-close-button dialog-lightbox-close-button">
         <svg class="e-font-icon-svg e-eicon-close dialog-close-button-icon" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"/></svg>
       </a>
       <div class="dialog-header dialog-lightbox-header"></div>
@@ -751,7 +778,7 @@ function openLightbox(group, links, startIndex) {
       button.type = 'button';
       button.className = `elementor-swiper-button elementor-swiper-button-${dir < 0 ? 'prev' : 'next'}`;
       button.setAttribute('aria-label', label);
-      button.innerHTML = `<svg viewBox="0 0 1000 1000" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="90"><path d="${path}"/></svg>`;
+      button.innerHTML = `<svg viewBox="0 0 1000 1000" aria-hidden="true" stroke-width="90" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
       button.addEventListener('click', (e) => { e.stopPropagation(); step(dir); });
       root.querySelector('.dialog-widget-content').append(button);
     }
