@@ -66,7 +66,8 @@ DOM with `scripts/inspect-live.mjs`:
 | Gallery | `e-gallery-grid` plus `--columns` / `--hgap` / `--aspect-ratio` custom properties, per-tile `--column` / `--row`, thumbnails painted as backgrounds |
 | Carousel | Swiper's class contract (`swiper-initialized`, `swiper-slide-active`, loop clones, bullets), autoplay, drag |
 | Search widget | reveals `.e-search.hidden` after measuring icon widths into two custom properties |
-| Popup / lightbox | Elementor's `dialog-widget` chrome; the popup template is parked out of the flow until opened, as Elementor does |
+| Popup | Elementor's `dialog-widget` chrome; the template is parked out of the flow until opened, as Elementor does |
+| Lightbox | our own `<dialog>` viewer rather than a clone of Elementor's Swiper slideshow — see below |
 | Background video | `.elementor-background-video-container` prepended into `.e-con-inner` |
 | Countdown | ticks from `data-date`, clamped at zero |
 | Background video | sets `src` on the `<video>` WordPress already rendered — Elementor's JS only fills the source in — then scales it from the *section* so it covers rather than letterboxes |
@@ -80,6 +81,19 @@ DOM with `scripts/inspect-live.mjs`:
 | `PUBLIC_FORM_MODE` | `growthmap` (default) or `embed` to force the original iframes back. |
 
 See `.env.example`.
+
+### The gallery lightbox
+
+Elementor's lightbox is a Swiper slideshow with a share/zoom/fullscreen header bar,
+loaded from its JS bundle. Rather than clone that, the gallery opens the same
+`<dialog>`-based viewer we built for allprodogs: `showModal()` supplies the focus
+trap, the backdrop and Escape-to-close, with round controls, arrow-key navigation
+and a position counter. Hover and keyboard focus use the kit's blue, `#2980b9`.
+
+Its controls carry `gm-` class names and reset their own background, border and
+padding. That is not tidiness — the Hello theme styles every bare `button`, and its
+`:hover`/`:focus` rule paints `#c36`. Since `showModal()` autofocuses the close
+button, an unreset control opens bright pink.
 
 ---
 
@@ -156,7 +170,7 @@ Last full run, against production on 2026-08-19:
 | --- | --- |
 | `npm run compare` | **303 comparisons — 101 URLs × 3 widths, 8,808 landmark nodes, 0 differences** |
 | `npm run compare:video` | 18 background-video boxes across 6 pages × 3 widths, all matching |
-| `npm run functional` | 61/61 passed |
+| `npm run functional` | 64/64 passed |
 | `npm run audit` | 7,924 references; no broken link beyond the four production already has |
 | `npm run verify:form` | 10/10 passed against a mock endpoint |
 

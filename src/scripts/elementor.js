@@ -744,54 +744,73 @@ function initLightbox() {
   }
   if (!groups.size) return;
 
-  for (const [group, links] of groups) {
+  for (const links of groups.values()) {
     links.forEach((link, i) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
-        openLightbox(group, links, i);
+        openLightbox(links, i);
       });
     });
   }
 }
 
-function openLightbox(group, links, startIndex) {
-  const { root, message } = dialog(`elementor-lightbox-slideshow-${group}`, 'elementor-lightbox');
+/**
+ * Image viewer.
+ *
+ * Built on <dialog> rather than Elementor's dialog markup: `showModal()` gives the
+ * focus trap, the backdrop and Escape-to-close for free, and the `gm-` class names
+ * keep the controls clear of the builder's own `button` styling — a bare <button>
+ * inherits the theme's accent background on hover.
+ */
+function openLightbox(links, startIndex) {
+  const existing = document.querySelector('dialog.gm-lightbox');
+  if (existing) existing.remove();
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'gm-lightbox';
+  dialog.setAttribute('aria-label', 'Photo viewer');
+  dialog.innerHTML = `
+    <button class="gm-lightbox__control gm-lightbox__close" type="button" aria-label="Close">&times;</button>
+    <button class="gm-lightbox__control gm-lightbox__nav gm-lightbox__prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img class="gm-lightbox__image" alt="">
+    <button class="gm-lightbox__control gm-lightbox__nav gm-lightbox__next" type="button" aria-label="Next photo">&#8250;</button>
+    <p class="gm-lightbox__count" aria-live="polite"></p>`;
+
+  const image = dialog.querySelector('.gm-lightbox__image');
+  const count = dialog.querySelector('.gm-lightbox__count');
   let index = startIndex;
 
-  const figure = document.createElement('div');
-  figure.className = 'elementor-lightbox-image';
-  const img = document.createElement('img');
-  img.decoding = 'async';
-  img.alt = '';
-  figure.append(img);
-  message.append(figure);
+  const show = (next) => {
+    // Wrap, so the last photo's "next" returns to the first.
+    index = (next + links.length) % links.length;
+    const link = links[index];
+    image.src = link.getAttribute('href');
+    image.alt = link.querySelector('img')?.alt ?? '';
+    count.textContent = `${index + 1} / ${links.length}`;
+  };
+  const step = (by) => show(index + by);
 
-  const render = () => { img.src = links[index].getAttribute('href'); };
-  const step = (dir) => { index = (index + dir + links.length) % links.length; render(); };
-
-  if (links.length > 1) {
-    for (const [dir, label, path] of [
-      [-1, 'Previous', 'M646 125L333 500 646 875'],
-      [1, 'Next', 'M354 125L667 500 354 875'],
-    ]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `elementor-swiper-button elementor-swiper-button-${dir < 0 ? 'prev' : 'next'}`;
-      button.setAttribute('aria-label', label);
-      button.innerHTML = `<svg viewBox="0 0 1000 1000" aria-hidden="true" stroke-width="90" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-      button.addEventListener('click', (e) => { e.stopPropagation(); step(dir); });
-      root.querySelector('.dialog-widget-content').append(button);
-    }
-    const onKey = (e) => {
-      if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+  const single = links.length < 2;
+  if (single) {
+    for (const el of dialog.querySelectorAll('.gm-lightbox__nav, .gm-lightbox__count')) el.remove();
+  } else {
+    dialog.querySelector('.gm-lightbox__next').addEventListener('click', () => step(1));
+    dialog.querySelector('.gm-lightbox__prev').addEventListener('click', () => step(-1));
+    dialog.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') step(1);
-      if (e.key === 'ArrowLeft') step(-1);
-    };
-    document.addEventListener('keydown', onKey);
+      else if (e.key === 'ArrowLeft') step(-1);
+    });
   }
 
-  render();
-  document.body.append(root);
+  dialog.querySelector('.gm-lightbox__close').addEventListener('click', () => dialog.close());
+  // The dialog fills the viewport, so a click landing on it is a click off the photo.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  // Release the source so a large photo is not held in memory once closed.
+  dialog.addEventListener('close', () => dialog.remove());
+
+  show(index);
+  document.body.append(dialog);
+  dialog.showModal();
 }
 
 /* ------------------------------------------------------------------ */

@@ -39,3 +39,104 @@
 
   --container-elementor: 1140px;
 }
+
+/* Image viewer for the gallery.
+
+   Our own component rather than a clone of Elementor's lightbox, which is a Swiper
+   slideshow with a share/zoom/fullscreen header bar. The controls carry `gm-` class
+   names and reset their own background and border: a bare <button> otherwise
+   inherits the theme's accent colour on hover, which is the site's pink. */
+dialog.gm-lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+}
+
+dialog.gm-lightbox::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.gm-lightbox__image {
+  display: block;
+  position: absolute;
+  /* Centres in the dialog without flex, so the absolutely positioned controls keep
+     their own stacking. */
+  inset: 0;
+  max-width: min(92vw, 1400px);
+  max-height: 88dvh;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* `:focus` is pinned back to the resting look on purpose. The Hello theme styles
+   every bare `button:focus` with its own `#c36`, and `showModal()` autofocuses the
+   close button — so without this the viewer opens with a pink button. Keyboard
+   focus still shows, via `:focus-visible` below. */
+.gm-lightbox__control,
+.gm-lightbox__control:focus {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: rgb(255 255 255 / 0.12);
+  border: none;
+  border-radius: 50%;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.gm-lightbox__control:hover,
+.gm-lightbox__control:focus-visible {
+  /* --e-global-color-486e7cd, the site blue */
+  background: #2980b9;
+  color: #fff;
+}
+
+.gm-lightbox__close {
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+}
+
+.gm-lightbox__nav {
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  padding-bottom: 4px;
+  font-size: 34px;
+  transform: translateY(-50%);
+}
+
+.gm-lightbox__prev { left: 16px; }
+.gm-lightbox__next { right: 16px; }
+
+.gm-lightbox__count {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.8);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .gm-lightbox__nav { width: 44px; height: 44px; font-size: 28px; }
+  .gm-lightbox__prev { left: 8px; }
+  .gm-lightbox__next { right: 8px; }
+}

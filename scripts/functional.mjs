@@ -215,44 +215,58 @@ for (const width of [900, 390]) {
 
   await page.locator('.e-gallery-item').first().click();
   await page.waitForTimeout(700);
-  check('lightbox: opens full-screen over the page', await page.evaluate(() => {
-    const l = document.querySelector('.elementor-lightbox');
-    if (!l) return false;
-    const cs = getComputedStyle(l);
-    const r = l.getBoundingClientRect();
-    return cs.position === 'fixed'
-      && cs.backgroundColor === 'rgba(0, 0, 0, 0.8)'
-      && Math.round(r.width) === document.documentElement.clientWidth
-      && !!l.querySelector('img[src]');
-  }));
-  const firstSrc = await page.evaluate(() => document.querySelector('.elementor-lightbox img').src);
-  await page.locator('.elementor-swiper-button-next').click();
-  await page.waitForTimeout(400);
-  check('lightbox: next advances', await page.evaluate((s) => document.querySelector('.elementor-lightbox img').src !== s, firstSrc));
-
-  check('lightbox: close button is visible and sized', await page.evaluate(() => {
-    const b = document.querySelector('.elementor-lightbox .dialog-close-button');
-    const svg = b?.querySelector('svg');
-    if (!b || !svg) return false;
-    const bb = b.getBoundingClientRect();
-    const sb = svg.getBoundingClientRect();
-    return bb.width >= 24 && bb.height >= 24 && sb.width >= 16 && sb.height >= 16;
-  }));
 
   const BRAND_BLUE = 'rgb(41, 128, 185)';
-  await page.locator('.elementor-swiper-button-next').hover();
+  const RESTING = 'rgba(255, 255, 255, 0.12)';
+
+  check('lightbox: opens as a modal dialog with a dimmed backdrop', await page.evaluate(() => {
+    const d = document.querySelector('dialog.gm-lightbox');
+    return !!d && d.matches(':modal')
+      && getComputedStyle(d, '::backdrop').backgroundColor === 'rgba(0, 0, 0, 0.85)'
+      && !!d.querySelector('img.gm-lightbox__image[src]');
+  }));
+
+  check('lightbox: controls are compact circles, not full-height strips', await page.evaluate(() => {
+    const controls = [...document.querySelectorAll('.gm-lightbox__control')];
+    return controls.length === 3 && controls.every((c) => {
+      const r = c.getBoundingClientRect();
+      return r.width >= 40 && r.width <= 60 && r.height >= 40 && r.height <= 60
+        && getComputedStyle(c).borderRadius === '50%';
+    });
+  }));
+
+  // The Hello theme paints every bare `button:hover`/`:focus` with its own #c36,
+  // and showModal() autofocuses the close button — this is the regression guard.
+  check('lightbox: controls rest translucent, not the theme pink', await page.evaluate((resting) =>
+    [...document.querySelectorAll('.gm-lightbox__control')]
+      .every((c) => getComputedStyle(c).backgroundColor === resting), RESTING));
+
+  const firstSrc = await page.evaluate(() => document.querySelector('.gm-lightbox__image').src);
+  check('lightbox: counter reports position', /^1 \/ \d+$/.test((await page.textContent('.gm-lightbox__count')) ?? ''));
+
+  await page.locator('.gm-lightbox__next').hover();
   await page.waitForTimeout(350);
-  check('lightbox: arrows turn the site blue on hover',
-    (await page.evaluate(() => getComputedStyle(document.querySelector('.elementor-swiper-button-next')).color)) === BRAND_BLUE);
-  await page.locator('.elementor-lightbox .dialog-close-button').hover();
+  check('lightbox: next turns the site blue on hover',
+    (await page.evaluate(() => getComputedStyle(document.querySelector('.gm-lightbox__next')).backgroundColor)) === BRAND_BLUE);
+
+  await page.locator('.gm-lightbox__next').click();
+  await page.waitForTimeout(400);
+  check('lightbox: next advances', await page.evaluate((s) => document.querySelector('.gm-lightbox__image').src !== s, firstSrc));
+
+  await page.locator('.gm-lightbox__close').hover();
   await page.waitForTimeout(350);
   check('lightbox: close turns the site blue on hover',
-    (await page.evaluate(() => getComputedStyle(document.querySelector('.elementor-lightbox .dialog-close-button')).color)) === BRAND_BLUE);
+    (await page.evaluate(() => getComputedStyle(document.querySelector('.gm-lightbox__close')).backgroundColor)) === BRAND_BLUE);
 
-  await page.mouse.move(720, 450);
+  await page.locator('.gm-lightbox__close').click();
+  await page.waitForTimeout(400);
+  check('lightbox: close button closes it', await page.evaluate(() => !document.querySelector('dialog.gm-lightbox')));
+
+  await page.locator('.e-gallery-item').first().click();
+  await page.waitForTimeout(600);
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(300);
-  check('lightbox: Escape closes', await page.evaluate(() => !document.querySelector('.elementor-lightbox')));
+  await page.waitForTimeout(400);
+  check('lightbox: Escape closes', await page.evaluate(() => !document.querySelector('dialog.gm-lightbox')));
 
   // Responsive column counts.
   await page.setViewportSize({ width: 900, height: 900 });
