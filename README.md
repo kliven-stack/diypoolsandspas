@@ -143,6 +143,17 @@ pointer's trip across the gap to the submenu, the burger panel at two widths,
 sticky behaviour, accordion, carousel autoplay and pagination, gallery columns and
 the lightbox, the popup, video playback, the countdown, and a search round-trip.
 
+### Where it currently stands
+
+Last full run, against production on 2026-08-19:
+
+| Check | Result |
+| --- | --- |
+| `npm run compare` | **303 comparisons — 101 URLs × 3 widths, 8,808 landmark nodes, 0 differences** |
+| `npm run functional` | 55/55 passed |
+| `npm run audit` | 7,924 references; no broken link beyond the four production already has |
+| `npm run verify:form` | 10/10 passed against a mock endpoint |
+
 ---
 
 ## Rebuilding the source data from the live site
@@ -187,6 +198,21 @@ files) are deliberately untracked; `npm run crawl` and `npm run media` restore t
   — a palette re-encode saves more but bands the photographic PNGs in the posts.
 - **Videos are re-encoded** (`npm run video`, ~1 GB → 151 MB). Not a preference:
   GitHub rejects files over 100 MB, and the largest original is 291 MB.
+
+## Original-site bugs, cloned as-is
+
+Reproduced faithfully rather than quietly fixed. Each has a short fix if the client
+wants it.
+
+| Bug | Detail |
+| --- | --- |
+| Broken internal links | `/live-event-3/` (linked from 13 posts), `/getquote/` (2 pages) and `/blog/coldplunge/affordable-cold-plunge/` all 404 on production. `/blog/` 404s too — the blog index is `/blog-resources/`. |
+| Expired countdown | The countdown on `/live-event-thank-you/` targets 1 Nov 2025, so it has rendered `00 00 00 00` since. |
+| ~1 GB of raw video | A 291 MB testimonial MP4, a 234 MB `.mov`, and five more between 27 and 124 MB, served straight to visitors. Re-encoded here (see the deviations above); the WordPress site still serves the originals. |
+| A `.mov` in a `<video>` | `/diy-program/` plays `review.mov`. QuickTime in a `<video>` is unreliable outside Safari and Chrome; an MP4 would be safer. |
+| Unsubsetted TTF fonts | Elementor requested Roboto and Poppins from Google in every weight, delivered as full TTFs with no `unicode-range` and no `font-display`. Self-hosted woff2 here. |
+| Mixed-case permalinks | Five in-body links use capitalised slugs that only resolve because WordPress matches case-insensitively; `vercel.json` redirects them. |
+| Emoji as images | WordPress swaps emoji for images from `s.w.org`, adding a third-party request and shifting line heights. Cloned, but mirrored locally. |
 
 ## Deployment
 
