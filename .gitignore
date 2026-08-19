@@ -16,6 +16,10 @@ node_modules/
 
 # crawl cache — regenerate with `npm run crawl`
 _extract/html/
+_extract/live-dom/
+
+# one-off comparison reports
+_extract/spot-*.json
 
 # original-site videos before re-encode (see scripts/encode-video.mjs)
 _extract/video-src/
