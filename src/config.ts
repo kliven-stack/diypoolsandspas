@@ -1,20 +1,16 @@
 /** Site-wide switches that a project lead may want to flip without touching markup. */
 
 /**
- * How the lead-capture forms render.
+ * There is no form switch on this site, and that is the decision rather than an
+ * omission: both lead forms ship exactly as WordPress serves them.
  *
- * - `growthmap`  — our own static form, POSTing to `PUBLIC_CONTACT_ENDPOINT`
- *                  (playbook §4b). This is the migration target.
- * - `embed`      — the original LeadConnector / GoHighLevel iframes, byte-identical
- *                  to the WordPress site. Those widgets live on the client's own
- *                  `links.diypoolsandspas.com` subdomain and keep working after the
- *                  WordPress site is retired, so this is a safe fallback until the
- *                  Growthmap endpoint is live.
+ * They are LeadConnector / GoHighLevel iframes on the client's own
+ * `links.diypoolsandspas.com` subdomain, so the embed *is* the working form and it
+ * outlives the WordPress install untouched. Each ships with the `form_embed.js`
+ * resizer that sizes it — the iframe is served with `style="height:100%"`, which on
+ * a block-level iframe resolves to the default 150px, and the resizer is what
+ * receives the rendered height from inside the frame and rewrites the inline style
+ * to it.
  */
-export const FORM_MODE: 'growthmap' | 'embed' =
-  (import.meta.env.PUBLIC_FORM_MODE as 'growthmap' | 'embed') || 'growthmap';
-
-/** Growthmap lead endpoint (public by design — it is read in the browser). */
-export const CONTACT_ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
 
 export const SITE_NAME = 'DIY Pools & Spas';

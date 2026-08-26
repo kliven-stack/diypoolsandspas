@@ -17,11 +17,22 @@ const ORIGIN = 'https://diypoolsandspas.com';
 const ORIGIN_ESC = 'https:\\/\\/diypoolsandspas.com';
 
 // Hosts whose assets we mirror into public/ so the clone has no third-party image deps.
-// LeadConnector widget ids → the variant of our replacement form.
-const LEAD_FORMS = {
-  '2jK8jNaBfI31GhwYUzEy': 'registration',
-  'RtXWyXrAdQDICtXKwk4g': 'referral',
-};
+/**
+ * The lead forms ship exactly as WordPress serves them.
+ *
+ * Both are LeadConnector / GoHighLevel iframes on the client's own
+ * `links.diypoolsandspas.com` subdomain — the registration form
+ * (2jK8jNaBfI31GhwYUzEy, on /diy-program/, /calculator/ and popup 1227) and the
+ * referral form (RtXWyXrAdQDICtXKwk4g, on /referral/). The host outlives the
+ * WordPress install, so the embed *is* the working form, and each keeps the
+ * `form_embed.js` resizer that sizes it: the iframe is served with
+ * `style="height:100%"`, which on a block-level iframe resolves to the default
+ * 150px, and the resizer is what rewrites that to the height the form reports from
+ * inside the frame.
+ *
+ * The survey funnel and the Calendly embed are likewise untouched — GoHighLevel
+ * flows on the client's own subdomain, not contact forms.
+ */
 
 const MIRRORED_HOSTS = new Set(['www.truist.com', 'content.truist.com']);
 const extPath = (u) => '/wp/ext/' + new URL(u).host + new URL(u).pathname;
@@ -132,27 +143,6 @@ function cleanFragment($, $el) {
       $e.attr('style', s.split(ORIGIN).join(''));
     }
   });
-  // The two LeadConnector lead forms are wrapped in markers so the page can swap
-  // in our own static form when a Growthmap endpoint is configured (playbook §4b).
-  // The survey funnel and the Calendly embed stay as they are — they are GoHighLevel
-  // flows on the client's own subdomain, not contact forms.
-  for (const [formId, variant] of Object.entries(LEAD_FORMS)) {
-    $el.find(`iframe[src*="${formId}"]`).each((i, el) => {
-      const $frame = $(el);
-      // Wrap the whole HTML widget, so swapping in our form also drops the embed's
-      // loader script rather than leaving it hunting for an iframe that is gone.
-      const $widget = $frame.closest('[data-widget_type="html.default"]');
-      const $target = $widget.length ? $widget : $frame;
-      if ($widget.length) {
-        $widget.prepend(`<!--gm-form:${variant}:start-->`);
-        $widget.append(`<!--gm-form:${variant}:end-->`);
-      } else {
-        $target.before(`<!--gm-form:${variant}:start-->`);
-        $target.after(`<!--gm-form:${variant}:end-->`);
-      }
-    });
-  }
-
   replaceEmoji($, $el);
 
   // WordPress search posts to /?s=…; the static clone resolves it on a real page.

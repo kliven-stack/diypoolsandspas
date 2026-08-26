@@ -9,7 +9,6 @@
  */
 import type { PageRecord } from '../lib/pages';
 import { fragment } from '../lib/pages';
-import PageContent from '../components/PageContent.astro';
 import { SITE_NAME } from '../config';
 import '../styles/global.css';
 
@@ -65,12 +64,12 @@ const PRELOAD_FONTS = [
     {page.header && <Fragment set:html={fragment(page.header)} />}
 
     <slot>
-      <PageContent html={fragment(page.content)} />
+      <Fragment set:html={fragment(page.content)} />
     </slot>
 
     {page.footer && <Fragment set:html={fragment(page.footer)} />}
 
-    {page.popups.map((name) => <PageContent html={fragment(name)} />)}
+    {page.popups.map((name) => <Fragment set:html={fragment(name)} />)}
 
     <script src="../scripts/elementor.js"></script>
   </body>

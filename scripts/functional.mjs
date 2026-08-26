@@ -372,24 +372,23 @@ for (const [width, height] of [[1440, 900], [900, 800], [390, 844]]) {
   await ctx.close();
 }
 
-/* ---------------------------------------------------------------- contact form */
+/* ---------------------------------------------------------------- lead forms */
 {
-  const { ctx, page } = await open('/diy-program/');
-  const hasForm = await page.evaluate(() => !!document.querySelector('form.gm-form__form'));
-  if (hasForm) {
-    check('form: honeypot is hidden from people', await page.evaluate(() => {
-      const hp = document.querySelector('input[name="website"]');
-      return hp.getBoundingClientRect().width <= 1 && hp.tabIndex === -1;
-    }));
-    check('form: required fields block submission', await page.evaluate(() => {
-      const form = document.querySelector('form.gm-form__form');
-      return !form.checkValidity();
-    }));
-  } else {
-    check('form: LeadConnector embed retained while no endpoint is configured', await page.evaluate(() =>
-      !!document.querySelector('iframe[src*="links.diypoolsandspas.com/widget/form"]')));
+  // Both forms ship as WordPress serves them: the LeadConnector iframe *and* its
+  // `form_embed.js` resizer. The resizer is not optional — the iframe is served
+  // with `style="height:100%"`, which on a block-level iframe resolves to the
+  // default 150px, and the resizer is what rewrites that to the height the form
+  // reports from inside the frame. Without it the form renders clipped.
+  for (const [path, formId] of [['/diy-program/', '2jK8jNaBfI31GhwYUzEy'], ['/referral/', 'RtXWyXrAdQDICtXKwk4g']]) {
+    const { ctx, page } = await open(path);
+    const shape = await page.evaluate((id) => ({
+      embed: document.querySelectorAll(`iframe[src*="${id}"]`).length,
+      resizer: document.querySelectorAll('script[src*="form_embed"], script[src^="/wp/js/"]').length,
+    }), formId);
+    check(`form: ${path} ships the LeadConnector iframe`, shape.embed >= 1, JSON.stringify(shape));
+    check(`form: ${path} ships a loader alongside it`, shape.resizer >= 1, JSON.stringify(shape));
+    await ctx.close();
   }
-  await ctx.close();
 }
 
 await browser.close();

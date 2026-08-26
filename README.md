@@ -39,7 +39,6 @@ src/
   pages/404.astro        the theme's 404 template → dist/404.html
   pages/feed.xml.ts      replaces WordPress's /feed/
   scripts/elementor.js   replaces all of the WordPress JavaScript
-  components/            ContactForm, PageContent
 public/
   wp/css/                60 stylesheet handles + 7 inline blocks, unmodified
   wp/fonts/              self-hosted latin woff2 (Roboto, Poppins, Cabin, Lato)
@@ -77,8 +76,6 @@ DOM with `scripts/inspect-live.mjs`:
 | Variable | Purpose |
 | --- | --- |
 | `PUBLIC_SITE_URL` | canonical URLs and sitemap. Defaults to the production domain. |
-| `PUBLIC_CONTACT_ENDPOINT` | Growthmap lead endpoint the form POSTs to (playbook §4b). **Not yet set.** |
-| `PUBLIC_FORM_MODE` | `growthmap` (default) or `embed` to force the original iframes back. |
 
 See `.env.example`.
 
@@ -104,21 +101,21 @@ served from the client's own `links.diypoolsandspas.com` subdomain. Unlike the
 third-party forms in playbook §7.5, these do **not** die with the WordPress site —
 they are a separate SaaS the client controls.
 
-So the swap is staged and automatic:
+So both embeds are kept, exactly as WordPress serves them:
 
-- `src/components/ContactForm.astro` implements the playbook §4b pattern — a static
-  form that POSTs FormData straight to `PUBLIC_CONTACT_ENDPOINT`, with a honeypot,
-  `aria-live` status, in-flight button disable and native validation. Its field set
-  and copy were read off the live widget.
-- **While `PUBLIC_CONTACT_ENDPOINT` is empty the original embeds are kept**, so a
-  deploy before the endpoint exists never ships a dead form. Set the variable in
-  Vercel and our form takes over on the next build; `PUBLIC_FORM_MODE=embed` forces
-  the embeds back.
-- It replaces the two lead forms (the registration form on `/diy-program/`,
+- The embed *is* the working form. Rebuilding it would trade a form that works
+  today for one that needs an endpoint configured before it does.
+- Each ships with its `form_embed.js` resizer, and that detail is load-bearing
+  rather than incidental: the iframe is served with `style="height:100%"`, which on
+  a block-level iframe resolves to the default 150px. The resizer is what receives
+  the rendered height from inside the frame and rewrites the inline style to it.
+  Drop it and the form renders clipped to a sliver. `npm run functional` asserts
+  both the iframe and a loader on each page that carries one.
+- This covers the two lead forms (the registration form on `/diy-program/`,
   `/calculator/` and the `/learn-more-first/` popup, and the referral form on
   `/referral/`). The **multi-step survey** on `/how-it-works/` and the **Calendly**
-  embed on `/gc-home-contractor/` are left as they are — those are booking and
-  funnel flows, not contact forms, and rebuilding them is a separate decision.
+  embed on `/gc-home-contractor/` are left as they are too — those are booking and
+  funnel flows, not contact forms.
 
 ---
 
@@ -134,7 +131,6 @@ npm run compare               # computed-style + bounding-box diff vs production
 npm run compare:video         # background-video geometry, with media loaded
 npm run functional            # behaviour the style diff cannot see
 npm run audit                 # every internal link and asset resolves in dist/
-npm run verify:form           # the Growthmap form path, against a mock endpoint
 ```
 
 `compare` loads each page from production and from the clone at **1440 / 900 /
@@ -170,9 +166,8 @@ Last full run, against production on 2026-08-19:
 | --- | --- |
 | `npm run compare` | **303 comparisons — 101 URLs × 3 widths, 8,808 landmark nodes, 0 differences** |
 | `npm run compare:video` | 18 background-video boxes across 6 pages × 3 widths, all matching |
-| `npm run functional` | 64/64 passed |
+| `npm run functional` | 67/67 passed |
 | `npm run audit` | 7,924 references; no broken link beyond the four production already has |
-| `npm run verify:form` | 10/10 passed against a mock endpoint |
 
 ---
 
@@ -241,5 +236,7 @@ carries the security headers plus the redirects WordPress used to handle:
 `/live-event/` → `/diy-program/`, `/?s=…` → `/search/?s=…`, and five mixed-case
 permalinks that only resolved because WordPress matches case-insensitively.
 
-Before cutover, set `PUBLIC_CONTACT_ENDPOINT` and redeploy so the Growthmap form
-replaces the LeadConnector embeds.
+Both lead forms ship as WordPress serves them — see [the lead forms](#the-lead-forms)
+— so there is nothing to configure before cutover. A human should submit each one
+once end to end; they post to GoHighLevel, not to this site, so they behave
+identically before and after.

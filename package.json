@@ -23,8 +23,7 @@
     "compare": "node scripts/compare.mjs",
     "compare:video": "node scripts/compare-video.mjs",
     "functional": "node scripts/functional.mjs",
-    "audit": "node scripts/audit.mjs",
-    "verify:form": "node scripts/verify-form.mjs"
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
