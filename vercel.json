@@ -28,61 +28,23 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/live-event",
-      "destination": "/diy-program/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "s"
-        }
-      ],
-      "destination": "/search/",
-      "permanent": false
-    },
-    {
-      "source": "/feed",
-      "destination": "/feed.xml",
-      "permanent": true
-    },
-    {
-      "source": "/comments/feed",
-      "destination": "/feed.xml",
-      "permanent": true
-    },
-    {
-      "source": "/wp-sitemap.xml",
-      "destination": "/sitemap-index.xml",
-      "permanent": true
-    },
-    {
-      "source": "/blog/Cold-Showers-Boost-Dopamine",
-      "destination": "/blog/cold-showers-boost-dopamine/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/Difference-in-Cost-For-Pool-Size",
-      "destination": "/blog/difference-in-cost-for-pool-size/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/cold-plunge-Air-Temperature-Too-Cold-To-Swim",
-      "destination": "/blog/cold-plunge-air-temperature-too-cold-to-swim/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/cold-plunge-Cold-Shock-Proteins",
-      "destination": "/blog/cold-plunge-cold-shock-proteins/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/cold-plunge-Ice-Bath-Calories-Burned",
-      "destination": "/blog/cold-plunge-ice-bath-calories-burned/",
-      "permanent": true
-    }
+    { "source": "/live-event", "destination": "/diy-program/", "permanent": true },
+    { "source": "/live-event/", "destination": "/diy-program/", "permanent": true },
+    { "source": "/", "has":[{"type": "query", "key": "s"}],"destination": "/search/", "permanent":false},
+    { "source": "/feed", "destination": "/feed.xml", "permanent": true },
+    { "source": "/feed/", "destination": "/feed.xml", "permanent": true },
+    { "source": "/comments/feed", "destination": "/feed.xml", "permanent": true },
+    { "source": "/comments/feed/", "destination": "/feed.xml", "permanent": true },
+    { "source": "/wp-sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
+    { "source": "/blog/Cold-Showers-Boost-Dopamine", "destination": "/blog/cold-showers-boost-dopamine/", "permanent": true },
+    { "source": "/blog/Cold-Showers-Boost-Dopamine/", "destination": "/blog/cold-showers-boost-dopamine/", "permanent": true },
+    { "source": "/blog/Difference-in-Cost-For-Pool-Size", "destination": "/blog/difference-in-cost-for-pool-size/", "permanent": true },
+    { "source": "/blog/Difference-in-Cost-For-Pool-Size/", "destination": "/blog/difference-in-cost-for-pool-size/", "permanent": true },
+    { "source": "/blog/cold-plunge-Air-Temperature-Too-Cold-To-Swim", "destination": "/blog/cold-plunge-air-temperature-too-cold-to-swim/", "permanent": true },
+    { "source": "/blog/cold-plunge-Air-Temperature-Too-Cold-To-Swim/", "destination": "/blog/cold-plunge-air-temperature-too-cold-to-swim/", "permanent": true },
+    { "source": "/blog/cold-plunge-Cold-Shock-Proteins", "destination": "/blog/cold-plunge-cold-shock-proteins/", "permanent": true },
+    { "source": "/blog/cold-plunge-Cold-Shock-Proteins/", "destination": "/blog/cold-plunge-cold-shock-proteins/", "permanent": true },
+    { "source": "/blog/cold-plunge-Ice-Bath-Calories-Burned", "destination": "/blog/cold-plunge-ice-bath-calories-burned/", "permanent": true },
+    { "source": "/blog/cold-plunge-Ice-Bath-Calories-Burned/", "destination": "/blog/cold-plunge-ice-bath-calories-burned/", "permanent": true }
   ]
 }
